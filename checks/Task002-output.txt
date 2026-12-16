@@ -1,0 +1,22 @@
+Lean (version 4.29.0, x86_64-unknown-linux-gnu, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)
+Crossprime.Exploration.descent_iff.{u_1, u_2, u_3} {F : Type u_1} [Field F] {V : Type u_2} {W : Type u_3}
+  [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W] [FiniteDimensional F W] (p : V →ₗ[F] W)
+  (hp : Function.Surjective ⇑p) (T : V ≃ₗ[F] V) :
+  (∃! S, ∀ (x : V), S (p x) = p (T x)) ↔ ∀ (x : V), p x = 0 → p (T x) = 0
+'Crossprime.Exploration.descent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossprime.Exploration.split_one.{u_1, u_2} {F : Type u_1} [Field F] {K : Type u_2} [Field K] [Algebra F K]
+  (r : K ≃ₗ[F] K) : ∃! u, u 1 = 1 ∧ ∀ (z : K), r z = r 1 * u z
+'Crossprime.Exploration.split_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossprime.Exploration.ratio_trans.{u_1, u_2} {F : Type u_1} [Field F] {K : Type u_2} [Field K] [Algebra F K]
+  (r : K ≃ₗ[F] K) (v : AbsoluteValue K ℝ) (s : K ≃ₗ[F] K) (z : K) : ratio (r ≪≫ₗ s) v z = ratio s v (r z) * ratio r v z
+'Crossprime.Exploration.ratio_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossprime.Exploration.factors_iff_ratio.{u_1, u_2, u_3} {F : Type u_1} [Field F] {K : Type u_2} [Field K] [Algebra F K]
+  (r : K ≃ₗ[F] K) {ι : Type u_3} (A : ι → AbsoluteValue K ℝ) :
+  Crossprime.Factors A r ↔ ∀ (i : ι) (z : K), z ≠ 0 → ratio r (A i) z = (A i) (r 1)
+'Crossprime.Exploration.factors_iff_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossprime.Exploration.Orbit.tail_and_prefix :
+  Orbit.branch true Orbit.tailPoint = Orbit.tailPoint ∧ Orbit.branch false Orbit.tailPoint = Orbit.start
+'Crossprime.Exploration.Orbit.tail_and_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossprime.Exploration.Orbit.no_return (x : ℕ → ℚ × ℚ) (hx : x 0 = Orbit.start)
+  (step : ∀ (n : ℕ), ∃ j, x (n + 1) = Orbit.branch j (x n)) (n : ℕ) : x (n + 1) ≠ Orbit.start
+'Crossprime.Exploration.Orbit.no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
