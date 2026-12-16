@@ -2,13 +2,35 @@
 
 Work in progress · 16 December 2026
 
-Crossprime studies arithmetic dynamics through Maxwell C. Siegel’s [Hydra map and numen formalisms, arXiv:2601.17030v5](https://arxiv.org/pdf/2601.17030v5). A Hydra chooses an affine branch by residue class. We study how iteration interacts with local norms and what can be recovered from digit sequences through the numen. Concrete examples help test which hypotheses make these constructions work.
+Crossprime studies the foundations of cross-prime analysis and its potential applications in arithmetic dynamics beyond the classical Collatz conjecture. We work to understand and formalize existing mathematics, test and refine its hypotheses, investigate connections with other mathematical frameworks, and develop new results.
+
+A starting point is Maxwell C. Siegel’s [*The Hydra Map and Numen Formalisms for Collatz-Type Problems*, arXiv:2601.17030v5](https://arxiv.org/pdf/2601.17030v5). A Hydra chooses an affine branch by residue class. We study how iteration interacts with local norms and what can be recovered from digit sequences through the numen.
 
 ## Convergence over a function field
 
-For a polynomial f over 𝔽₂, divide f by X if its constant term is zero. Otherwise send it to ((X+1)f+1)/X. **Every nonzero polynomial reaches 1.** Zero stays fixed.
+In this application of Siegel’s framework, the constant term of a polynomial over the two-element field selects the branch. Define $H$ on $\mathbb{F}_2[X]$ by
 
-The Lean proof uses two measures. Away from 0 and 1, the first branch lowers degree. The second preserves degree and lowers the exponent of X dividing f+1. [Task 003](agent_work_product/Task003-results.md) also verifies the branch conditions and classifies periodic points and irreducible preimage-invariant classes. See [the implementation](Crossprime/FunctionField.lean) and `Crossprime.FunctionField.converges`. This example establishes no implication for classical Collatz.
+```math
+H(f)=
+\begin{cases}
+\dfrac{f}{X}, & f(0)=0,\\[6pt]
+\dfrac{(X+1)f+1}{X}, & f(0)=1.
+\end{cases}
+```
+
+**Theorem (verified in Lean).** Every nonzero polynomial reaches $1$ under iteration.
+
+```math
+\forall f\in\mathbb{F}_2[X]\setminus\{0\},
+\quad \exists n\in\mathbb{N}_0:
+\quad H^n(f)=1.
+```
+
+Here $H^n$ denotes the $n$-fold iterate, with $H^0$ the identity. Both $0$ and $1$ are fixed.
+
+The proof orders the pair $(\deg f,\operatorname{ord}_X(f+1))$ lexicographically. Away from $0$ and $1$, the first branch lowers the degree by one. The second preserves degree and lowers the exponent of $X$ dividing $f+1$ by one. This descent forces the orbit to reach a fixed point, and a nonzero input stays nonzero.
+
+[Task 003](agent_work_product/Task003-results.md) also verifies the branch conditions and classifies periodic points and irreducible preimage-invariant classes. See [the implementation](Crossprime/FunctionField.lean) and `Crossprime.FunctionField.converges`. We make no claim of priority. This example establishes no implication for classical Collatz.
 
 ## Reading and importing the results
 
@@ -24,14 +46,21 @@ Use these imports independently with the corresponding compiled modules on `LEAN
 
 The [lattice investigation](investigations/JerShuLattice/README.md) connects residue labels with marked tori and tests Fourier inversion at a ramified prime. Its deductions and proposed correction are informal, with finite numerical checks. The [early feasibility study](agent_work_product/Task001.md) predates the Task 001 proofs.
 
-### Sources and contributions (provisional, pending researcher approval)
+## Research directions
 
-The numbered [prompts](prompts/) record the questions. Reports in [agent_work_product](agent_work_product/) explain the mathematics. Lean sources and [audits](checks/) establish the formal results listed above. The following working attribution distinguishes supplied ideas from analysis developed during the investigations. Individual proof authorship remains unconfirmed.
+**Under investigation.** Task 002 asks which hypotheses let us recover periodic behavior from a numen value. The lattice investigation explores connections with residue-class-wise affine transformations, marked lattices and local harmonic analysis. Across these studies we also examine how human–AI collaboration contributes to mathematical discovery and formalization.
 
-* [001](prompts/Task001.prompt.md) supplies the witness and proposed repair from prior work, also credited to notes by the feasibility study. Confirm origin before assigning individual credit for either idea or the subsequent formalization.
-* [002](prompts/Task002.prompt.md) sets the research direction beyond factorization. Provisionally attribute the descent analysis, examples and repairs to the agent investigation, following the report’s provenance section.
-* [003](prompts/Task003.prompt.md) credits collaborative human–AI development of the map and descent strategy. The Lean implementation records the subsequent proof.
-* The [exploratory prompt](investigations/JerShuLattice/exploratory_prompt_2026_12_16.md) supplies the researcher’s lattice question. Provisionally attribute the literature synthesis, trace test and enumeration to the agent investigation. The bibliography identifies the underlying authors.
+**Prospective work.** One goal is to formalize the foundational Hydra and numen constructions and develop reusable Lean tools for cross-prime analysis. The polynomial example suggests a concrete question for systems whose dynamics are already understood. What does the associated numen reveal about the two fixed points and their basins?
+
+## Sources and contributions
+
+The [historical prompts](prompts/) record the research questions. The [reports](agent_work_product/) trace the mathematical arguments, and the [Lean audits](checks/) identify the statements checked by the kernel. The record does not establish individual authorship of every proof.
+
+[Task 001](prompts/Task001.prompt.md) began with a counterexample and a proposed repair already present in the research notes. Their individual origins remain uncertain. [Task 002](prompts/Task002.prompt.md) asked how to proceed beyond scalar–isometry factorization. The [report’s provenance account](agent_work_product/Task002.md#provenance-and-limits) suggests that the AI agent developed the descent analysis, examples and proposed repairs during that investigation.
+
+The polynomial map and descent strategy emerged during a human–AI reading session documented in [Task 003](prompts/Task003.prompt.md). The subsequent Lean formalization verifies the convergence argument.
+
+The researcher’s [recollection of Jerry Shurman’s work](investigations/JerShuLattice/recollection.txt) prompted the [question about lattices and moduli spaces](investigations/JerShuLattice/exploratory_prompt_2026_12_16.md). Shurman’s *Quadratic Reciprocity, after Weil* inspired the trace-character test. The literature synthesis, test and finite enumeration appear to be contributions of the AI agent conducting the investigation.
 
 ## Rebuild and audit
 
