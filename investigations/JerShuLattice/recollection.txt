@@ -4,4 +4,6 @@ I feel like I remember a monograph that involved like, quotients by lattices and
 
 How could I formulate an exploratory prompt to Codex about this? My intuition is telling me that something Jerry wrote is going to be a surprise tool that will help us later.
 
+jerry btw was also the first prof to teach me about the function-field analogy
+
 2026.12.16
