@@ -2,6 +2,8 @@
 
 ## Executive summary
 
+**Informal deduction for v5.** Here the numen at −2 means the limit of truncations at the fixed place over 3, identified with a global value through the embedding of K. Lean verifies the rational-pair identities and nonreturn, plus four structural lemmas below. The field interpretation, local estimates and coding argument are on paper.
+
 **The converse of Theorem 6.1 fails under the printed hypotheses.** The binary example below has a common contracting place, and all branches have operator norm greater than one at the required prime. Yet a rational input with a genuinely infinite expansion maps to an algebraic integer that never returns. The obstruction is directional. A large maximum expansion gives no control of the inverse on the integral lattice.
 
 There is a useful division of labor. Keep Definition 5.3 intact. Test descent before doing analysis at a single place. Use upper bounds for interpolation, inverse images of lattices for itinerary correctness, and dual operators for Fourier analysis. Normalization at 1 always works algebraically. Task 001 identifies exactly when the residual factor preserves all selected norms.
@@ -10,7 +12,7 @@ These are paper arguments except for the six Lean results listed below. In parti
 
 ## A test of the Correspondence Principle
 
-Use the [v5 manual](resources/2601.17030v5.pdf), Definitions 5.2–5.4 and 6.2, (6.21), and Theorem 6.1, pp. 19–20. Take t² = 2, K = ℚ(t), O = ℤ[t] by the [quadratic integer formula](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/quadraticgrad.pdf#page=2), Λ = (t). Write a+bt as (a,b). Since Λ consists of pairs with a even, use digits 0 and 1. Put
+Use the [v5 manual](https://arxiv.org/pdf/2601.17030v5), Definitions 5.2–5.4 and 6.2, (6.21), and Theorem 6.1, pp. 19–20. Take t² = 2, K = ℚ(t), O = ℤ[t] by the [quadratic integer formula](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/quadraticgrad.pdf#page=2), Λ = (t). Write a+bt as (a,b). Since Λ consists of pairs with a even, use digits 0 and 1. Put
 
     R(a,b) = (6b, 3a/2 + 3b)
     H_j(a,b) = R(a,b) + (0,33j/2).
@@ -23,7 +25,7 @@ Use the [v5 manual](resources/2601.17030v5.pdf), Definitions 5.2–5.4 and 6.2, 
 
 The issue in (6.63)–(6.64) is visible directly. H₀ takes a nonintegral tail to an integral point whose first coordinate is odd. Definition 5.4(I) only tests **integral inputs**. Also X_H(pz+j)=H_j(X_H(z)) adds a prefix by applying a branch. Deleting that prefix need not follow the forward dynamics. Even if it did, an incoming path to a cycle alone would prove only preperiodicity.
 
-### A sufficient replacement
+### A sufficient replacement (proposed, informal)
 
 Suppose a rational digit string has a global periodic-tail fixed point w in K, the coding respects its finite prefix, and each H_j⁻¹(O) is contained in O. Starting from an integral output, invert the prefix, then the period, one letter at a time. All intermediate points are integral. Definition 5.4(I) makes every reconstructed edge a genuine H edge. Thus w lies on a cycle and the output is a forward iterate of w on that cycle. The inverse condition can be checked as H_j⁻¹(O)=j+r_j⁻¹(O) using H_j(j)∈O. Equivalently require r_j⁻¹(O)⊆Λ under integrality. One may instead test only the actual intermediate points. A local inverse norm ≤1 and integral inverse translation suffice at that place. Checking one prime alone leaves other denominators uncontrolled.
 
@@ -90,7 +92,7 @@ I found no explicit later citation of Proposition 3.1 in the extracted text. The
 
 ## Lean results and reproducibility
 
-The [audit transcript](checks/Task002-output.txt) gives exact elaborated signatures. All names below have prefix Crossprime.Exploration. The [first module](Crossprime/Exploration/Distortion.lean) imports Task 001 Factorization. The [second](Crossprime/Exploration/Orbit.lean) imports Mathlib alone.
+The [audit transcript](../checks/Task002-output.txt) gives exact elaborated signatures. All names below have prefix Crossprime.Exploration. The [first module](../Crossprime/Exploration/Distortion.lean) imports Task 001 Factorization. The [second](../Crossprime/Exploration/Orbit.lean) imports Mathlib alone.
 
 | Declaration | Scope and dependencies |
 |---|---|

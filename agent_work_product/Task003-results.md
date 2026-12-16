@@ -4,7 +4,7 @@ Every nonzero polynomial over the two-element field reaches 1 under the map in [
 
 ## Source and model
 
-I checked Maxwell C. Siegel, [The Hydra Map and Numen Formalisms for Collatz-Type Problems, arXiv:2601.17030v5](https://arxiv.org/pdf/2601.17030v5), [local PDF](../resources/2601.17030v5.pdf), Definition 4.2 (p. 7), Definitions 5.2–5.4 and Remark 5.4 (p. 10). The definitions come from Siegel. The convergence theorem here concerns the prompt's example.
+I checked Maxwell C. Siegel, [The Hydra Map and Numen Formalisms for Collatz-Type Problems, arXiv:2601.17030v5](https://arxiv.org/pdf/2601.17030v5), local copy `resources/2601.17030v5.pdf`, Definition 4.2 (p. 7), Definitions 5.2–5.4 and Remark 5.4 (p. 10). The definitions come from Siegel. The convergence theorem here concerns the prompt's example.
 
 The verification specializes the definitions directly to B = ZMod 2, P = B[X] and K = F = RatFunc B with the specified integral ring P. It takes this model as given and does not develop a general global-field or Hydra interface. Tasks 001 and 002 concern norm factorization and higher-dimensional branch behavior. Neither result is needed for this one-dimensional argument.
 

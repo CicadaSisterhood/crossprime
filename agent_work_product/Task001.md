@@ -6,7 +6,7 @@ This is a feasibility study. The arguments below are mathematical proofs and pro
 
 ## Reading the source
 
-The authority is [Siegel, arXiv:2601.17030v5](resources/2601.17030v5.pdf), printed pp. 4–7, §3. The notes supply the candidate witness and repair. Three distinctions affect the specification.
+The authority is [Siegel, arXiv:2601.17030v5](https://arxiv.org/pdf/2601.17030v5), printed pp. 4–7, §3. The notes supply the candidate witness and repair. Three distinctions affect the specification.
 
 * The opening of §3 fixes F to ℚ or k(T) for a finite field k, and K/F to a finite extension. Use ℤ or k[T] and their integral closures. No arbitrary base number field or separability hypothesis occurs here. Even a single counterexample over ℚ refutes this universal assertion.
 * Definition 3.3 means all invertible F-linear maps. Definition 3.5 requires equality of absolute values on K. Neither boundedness, continuity, extension to a completion nor preservation of multiplication is a premise. Avoid relying on the density argument of Remark 3.1. Density alone does not ensure extension.

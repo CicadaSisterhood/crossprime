@@ -2,6 +2,8 @@
 
 Literature reconnaissance · 16 December 2026 · Siegel v5 · number fields
 
+**Proof status.** The lattice identifications and inversion test are informal deductions. The test uses the unscaled local trace character and the literal frequency quotient in v5 (7.45). The dual-lattice correction is proposed here. The word counts are finite computational evidence. None of this investigation has been checked in Lean.
+
 **The recollection has a precise realization.** In an imaginary quadratic field the branch alphabet is the kernel of an isogeny of complex tori. In the cyclic case this gives exactly the kind of marked elliptic curve classified by Diamond and Shurman. It remembers which labels exist. It forgets what each branch does. For actual iteration, keep the integral lattice and the congruence tests.
 
 **The first thing I would pursue is Fourier inversion.** Shurman’s *Quadratic Reciprocity, after Weil*, p. 2, suggests a test at a ramified prime. Below, a seven-branch Hydra gives probability **1/7** directly and **1** from a literal reading of Siegel (7.45). The distinction concerns the trace character. It survives restriction to scalar slopes and uniform contraction.
@@ -97,7 +99,7 @@ $$
 
 Indeed the numerator lattice annihilates πⁿR and the denominator annihilates B. The quotient has the order of B/πⁿR, and its characters are distinct by definition. Averaging gives zero on each nonzero class by translating the sum by a character nontrivial there. This also explains why an enlarged support needs more frequencies. On the full local field the transform at t averages ψ(−tc_j) times the transform at r_j t for scalar branches. For continuous ℚ_q-linear operators use the trace adjoint defined by Tr(t r_j(x)) = Tr(r_j⁎(t)x). To descend this recursion to finite quotients check preservation of their lattices.
 
-### Worked check at 2
+### Worked check at 2 (informal, unscaled trace)
 
 Take K = ℚ(√2), O = ℤ[√2], π = √2, α = 3+π, I = αO of norm 7. The labels 0,…,6 are representatives since π ≡ −3 modulo I. Define
 
