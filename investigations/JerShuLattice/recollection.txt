@@ -1,0 +1,7 @@
+rq can you try to see if a phd named Jerry Shurman has written anything on lattices that might be useful background material? I know that's so oddly specific but section 5.1 is starting to set off radar for me
+
+I feel like I remember a monograph that involved like, quotients by lattices and moduli spaces related to such objects?
+
+How could I formulate an exploratory prompt to Codex about this? My intuition is telling me that something Jerry wrote is going to be a surprise tool that will help us later.
+
+2026.12.16
