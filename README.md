@@ -30,6 +30,8 @@ Here $H^n$ denotes the $n$-fold iterate, with $H^0$ the identity. Both $0$ and $
 
 The proof orders the pair $(\deg f,\operatorname{ord}_X(f+1))$ lexicographically. Away from $0$ and $1$, the first branch lowers the degree by one. The second preserves degree and lowers the exponent of $X$ dividing $f+1$ by one. This descent forces the orbit to reach a fixed point, and a nonzero input stays nonzero.
 
+This result has been independently derived during the course of this project but was previously established in the literature. See [the included annotated bibliography](references/function-field-collatz.md). No claim of originality is made for the present proof.
+
 [Task 003](agent_work_product/Task003-results.md) also verifies the branch conditions and classifies periodic points and irreducible preimage-invariant classes. See [the implementation](Crossprime/FunctionField.lean) and `Crossprime.FunctionField.converges`. We make no claim of priority. This example establishes no implication for classical Collatz.
 
 ## Reading and importing the results
@@ -100,6 +102,20 @@ bash checks/task002.sh > "$output" && diff -u checks/Task002-output.txt "$output
 ## Optional reading material
 
 The [bibliography and access record](investigations/JerShuLattice/README.md#bibliography-and-access-record) gives source links, editions and local filenames. To reproduce the local collection, create `resources/` at the root and save the seven linked PDFs with listed local paths there, including `resources/2601.17030v5.pdf`. From the root run `sha256sum -c investigations/JerShuLattice/SHA256SUMS` against the [recorded hashes](investigations/JerShuLattice/SHA256SUMS). A mismatch may indicate a changed edition. These files are ignored and unnecessary for Lean verification.
+
+## Research Status and Claims of Originality
+
+This repository is an exploratory research and formalization project concerned with cross-prime analysis, Hydra maps, numens, and related arithmetic dynamical systems, primarily building upon the work of Maxwell C. Siegel.
+
+**No claim of mathematical novelty or priority is presently being made for any result contained in this repository.**
+
+Several constructions developed during the course of this project have been independently rediscovered and subsequently identified in the existing literature. In particular, the characteristic-two polynomial Collatz analogue implemented in `Crossprime.FunctionField` is an established mathematical construction whose eventual convergence and stopping-time properties have been studied extensively since at least 2008.
+
+Independent derivation, alternative proofs, and formal verification should not be construed as evidence of mathematical novelty. The originality of particular proof techniques or formalizations has not yet been established.
+
+The present objectives of this project are mathematical understanding, rigorous formalization, exploratory investigation, and the development of reusable mathematical infrastructure. Any future claims of original contributions will be made explicitly, with appropriate supporting arguments, attribution, and literature review.
+
+This project makes use of AI-assisted mathematical investigation and formalization. Where applicable, research provenance is retained to distinguish independent derivation, literature-derived results, and speculative or unverified findings.
 
 ## AI use and human responsibility
 
