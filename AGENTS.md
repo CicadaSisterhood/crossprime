@@ -378,7 +378,28 @@ Reports should be sufficiently self-contained to remain intelligible to a future
 
 Place research reports, inventories, and other task-specific documentation in agent_work_product/ relative to the repository root, unless otherwise specified. Place Lean implementation files according to existing module conventions.
 
-## 9. Communication
+## 9. Research planning documents
+
+The research roadmap and task queue are provisional planning documents, not binding implementation specifications.
+
+- `docs/research/roadmap.md` describes research objectives, proposed workstreams, mathematical dependencies, and milestones.
+- `docs/research/task-queue.md` describes proposed formalization tasks.
+- `docs/research/siegel-v5-errata.md` records findings from the reading seminar and their verification status.
+
+When working from these documents:
+
+1. Reconcile proposed work with the actual repository implementation and available Mathlib infrastructure.
+2. Distinguish established results from conjectures, informal arguments, and proposed abstractions.
+3. Identify incorrect assumptions, redundant work, missing dependencies, and unnecessary complexity.
+4. Prefer reusable mathematical abstractions over implementations tailored exclusively to individual research targets.
+5. Do not treat provisional task numbering, dependency ordering, or architecture as authoritative.
+6. Do not silently promote exploratory mathematical claims to established results.
+7. Recommend revisions to the planning documents when warranted by new findings.
+8. Do not execute queued tasks without explicit authorization.
+
+The roadmap guides the research. It does not supersede mathematical correctness or independently verified results.
+
+## 10. Communication
 
 Provide substantive intermediate updates during extended tasks.
 
@@ -398,7 +419,7 @@ Prefer precise mathematical explanations over generic assurances.
 
 The researcher should be able to understand, evaluate, and challenge the mathematical work independently of the agent that produced it.
 
-## 10. Governing principle
+## 11. Governing principle
 
 The purpose of this repository is not to maximize the number of completed tasks, compiled theorems, or apparent mathematical discoveries.
 
