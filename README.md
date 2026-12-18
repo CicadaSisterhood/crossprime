@@ -1,10 +1,18 @@
 # Crossprime
 
-Work in progress · 16 December 2026
+Research freeze · 18 December 2026 · [Baseline roadmap](docs/research/roadmap.md) · [Queue](docs/research/task-queue.md) · [Evidence and corrections](docs/research/claim-provenance.md) · [Literature review](docs/research/literature-review.md)
 
 Crossprime studies the foundations of cross-prime analysis and its potential applications in arithmetic dynamics beyond the classical Collatz conjecture. We work to understand and formalize existing mathematics, test and refine its hypotheses, investigate connections with other mathematical frameworks, and develop new results.
 
 A starting point is Maxwell C. Siegel’s [*The Hydra Map and Numen Formalisms for Collatz-Type Problems*, arXiv:2601.17030v5](https://arxiv.org/pdf/2601.17030v5). A Hydra chooses an affine branch by residue class. We study how iteration interacts with local norms and what can be recovered from digit sequences through the numen.
+
+## Milestone I
+
+**Complete for two formal readings of the converse of Theorem 6.1.** In the binary specialization over $K=\mathbb Q(\sqrt 2)$ with selector $(\sqrt 2)$, Lean refutes both the specified-place and existential-witnessing-place implications. A single place above 3 contracts every nonempty word of the witness. All binary truncations of the rational code $-2$ converge there to the image of $-9-18\sqrt 2$, a global algebraic integer with no positive return. A branch applied to a nonintegral predecessor can produce an integral result.
+
+See [the precise quantifiers and source comparison](docs/research/claim-provenance.md#milestone-i) and [the formal conclusions](Crossprime/Converse/Conclusion.lean). The author's intended interpretation remains open. The proofs establish neither agreement across completions nor a refutation of every reading. The separate forward and pure-period controls are [paper arguments](docs/research/claim-provenance.md#controls).
+
+**Research gate open.** Verification and source corrections continue. New mathematical work and selection of a next tranche await researcher review, a separately commissioned communiqué and seminars, then backlog evaluation and authorization. See the [handoff](agent_work_product/consolidation-and-literature-review-results.md).
 
 ## Convergence over a function field
 
@@ -44,13 +52,14 @@ Use these imports independently with the corresponding compiled modules on `LEAN
 | `import Crossprime` | [Task 001](agent_work_product/Task001-results.md). Lean refutes the formalized Proposition 3.1 via ℚ(√2) and proves the exact simultaneous similarity criterion. The witness addresses the number-field case. |
 | `import Crossprime.Factorization` | Abstract criterion and normalization alone |
 | `import Crossprime.Exploration.Distortion` | [Task 002](agent_work_product/Task002.md). Four verified results on descent, normalization and distortion |
-| `import Crossprime.Exploration.Orbit` | Rational-pair identities and nonreturn. The full counterexample to the converse of Theorem 6.1 under the common-place interpretation remains an informal argument. |
+| `import Crossprime.Exploration.Orbit` | Rational-pair identities and nonreturn for arbitrary branch choices. |
+| `import Crossprime.Converse.Conclusion` | [Tasks 006a–009](agent_work_product/Task006a-009-results.md) integrate the quadratic arithmetic, norms, coding, full limit and nonreturn. |
 
 The [lattice investigation](investigations/JerShuLattice/README.md) connects residue labels with marked tori and tests Fourier inversion at a ramified prime. Its deductions and proposed correction are informal, with finite numerical checks. The [early feasibility study](agent_work_product/Task001.md) predates the Task 001 proofs.
 
 ## Research directions
 
-**Under investigation.** Task 002 asks which hypotheses let us recover periodic behavior from a numen value. The lattice investigation explores connections with residue-class-wise affine transformations, marked lattices and local harmonic analysis. Across these studies we also examine how human–AI collaboration contributes to mathematical discovery and formalization.
+**Research questions.** Task 002 asked which hypotheses let us recover periodic behavior from a numen value. The lattice investigation explores connections with residue-class-wise affine transformations, marked lattices and local harmonic analysis. Across these studies we also examine how human–AI collaboration contributes to mathematical discovery and formalization.
 
 **Prospective work.** One goal is to formalize the foundational Hydra and numen constructions and develop reusable Lean tools for cross-prime analysis. The polynomial example suggests a concrete question for systems whose dynamics are already understood. What does the associated numen reveal about the two fixed points and their basins?
 
@@ -88,9 +97,10 @@ lean --version
 bash checks/task001.sh
 bash checks/task002.sh
 bash checks/task003.sh
+bash checks/task009.sh
 ```
 
-Each script sets its own `LEAN_PATH` with a fresh temporary build first and the package library directories after it. It compiles with warnings as errors, runs the corresponding Lean signature and axiom checks and removes its temporary build on exit. Expect 9, 6 and 18 axiom reports respectively, using only subsets of `propext`, `Classical.choice` and `Quot.sound`. These checks cover the named statements. Interpretation of the literature requires separate review.
+Each script sets its own `LEAN_PATH` with a fresh temporary build first and the package library directories after it. It compiles with warnings as errors, runs the corresponding Lean signature and axiom checks and removes its temporary build on exit. Expect 9, 6, 18 and 68 axiom reports respectively, using only subsets of `propext`, `Classical.choice` and `Quot.sound`. These checks cover the named statements. Interpretation of the literature requires separate review.
 
 To compare the [Task 002 transcript](checks/Task002-output.txt) with a fresh run, use the following in Bash. For an intentional refresh, review the differences and copy the successful output over the transcript, recording the environment and date with the change.
 

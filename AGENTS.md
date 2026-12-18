@@ -384,7 +384,7 @@ The research roadmap and task queue are provisional planning documents, not bind
 
 - `docs/research/roadmap.md` describes research objectives, proposed workstreams, mathematical dependencies, and milestones.
 - `docs/research/task-queue.md` describes proposed formalization tasks.
-- `docs/research/siegel-v5-errata.md` records findings from the reading seminar and their verification status.
+- `docs/research/hydra-formalism-review.md` records findings from the reading seminar and their verification status.
 
 When working from these documents:
 

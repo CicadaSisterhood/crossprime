@@ -2,7 +2,9 @@
 
 Crossprime · Research ground · 17 December 2026
 
-**Status.** The Lean claims below refer to [Conclusion.lean](../../Crossprime/Converse/Conclusion.lean) and the [Task 006a–009 report](../../agent_work_product/Task006a-009-results.md) at revision `4a9c85d`. The source interpretation remains subject to human review. The proposed repairs are paper arguments. This note commissions no work.
+**Historical context.** The Lean claims below refer to [Conclusion.lean](../../Crossprime/Converse/Conclusion.lean) and the [Task 006a–009 report](../../agent_work_product/Task006a-009-results.md) at revision `4a9c85d`. The source interpretation remains subject to human review. The proposed repairs are paper arguments. This note commissions no work.
+
+**18 December review.** See [C01–C06](claim-provenance.md#milestone-i), [the three independent controls](claim-provenance.md#controls) and [the recovery arguments](claim-provenance.md#recovery). Milestone I is closed for the named readings. The conditional deductions here remain informal.
 
 ## Which implication survived the test?
 
@@ -60,9 +62,9 @@ $$
 
 Thus a determinant test suffices **given the inclusion**. Intersect the conditions $y\in L_q$ on global $y$ at these primes to obtain $D$. The simultaneous congruences modulo $J_q$ give one label by the primary decomposition of $O/\Lambda$. The exact local equalities give the required global pullback on $D$.
 
-For Task 009 the right side at 2 is $0+1=1$. The image misses an index-two factor. For the [Task 004](../../agent_work_product/Task004-results.md) all-zero cycle example the branch 1 determinant is $9/4$, so the inclusion with index-two selector would be impossible. **Check that example before using it.** Its proposed branch $B_1(a,b)=(3(a-1)/2,3b/2)$ sends the correctly labeled input $(1,1)$ outside $O$. The earlier seminar accepted this example too quickly.
+For Task 009 the right side at 2 is $0+1=1$. The image misses an index-two factor. For the [Task 004](../../agent_work_product/Task004-results.md) all-zero cycle example the branch 1 determinant is $9/4$, so the inclusion with index-two selector would be impossible. **That example is withdrawn.** Its proposed branch $B_1(a,b)=(3(a-1)/2,3b/2)$ sends the correctly labeled input $(1,1)$ outside $O$. The earlier seminar accepted this example too quickly.
 
-A candidate correction is $B_1(a,b)=(3(a-1)/2,3b)$, leaving $B_0(a,b)=(a/2,-b)$ unchanged. Now parity is exact, the norm at 3 is $1/3$ for branch 1 and 1 for branch 0, and input 1 witnesses expansion at $P$ for both linear parts. Both determinants have valuation $-1$ at 2. Check all source conventions before promotion.
+The checked seminar correction is $B_1(a,b)=(3(a-1)/2,3b)$, leaving $B_0(a,b)=(a/2,-b)$ unchanged. Now parity is exact, the norm at 3 is $1/3$ for branch 1 and 1 for branch 0, and input 1 witnesses expansion at $P$ for both linear parts. Both determinants have valuation $-1$ at 2. This passes the canonical positive-code test. Its zero block is neutral in the second direction.
 
 ## Forward visibility deserves its own test
 
@@ -70,11 +72,8 @@ For the corrected pair, $(0,\pm1)$ form a zero-label two-cycle. Every positive c
 
 For a positive forward theorem, take a cycle phase fixed by a word whose multiplier contracts in a compatible completion. Keep the block width. For each partial block the error after $m$ complete blocks is the $m$th multiplier power applied to a fixed remainder error. Finitely many remainders give full convergence. Test the all-zero case separately whenever only canonical positive spellings are covered.
 
-## Outstanding obligations
+## Review outcome
 
-1. Check v5 Definitions 5.1–5.4 and 6.1–6.5 against the formal targets, including the domain of the operator norm and the difference between padding evaluations and padding multipliers.
-2. Derive the global tail from the analytic hypotheses. A continuous compatible prefix inverse and block action would suffice by taking limits along complete blocks. At split places justify descent explicitly.
-3. Audit the corrected forward pair and the separate pure-period E06 example independently. Test whether pure periodicity and a common linear part can coexist with a false positive.
-4. Compare the determinant criterion with scalar localization and weaker conditions restricted to attainable histories. Seek examples separating sufficiency from necessity.
+The [source ledger](hydra-formalism-review.md) records the digit, domain and place qualifications. Compatible inverse-prefix extraction works under the hypotheses of A04. W03 and W04 answer the pure-period question negatively, including a common linear part in W03. A06 gives the scalar comparison and A05 records why an ambient lattice equality can be too strong. General recognition on attainable histories remains open.
 
-See also [Intrinsic state spaces](intrinsic-state-spaces.md) and [State and measure duality](state-measure-duality.md).
+See also [Intrinsic state spaces](../../investigations/backlog/intrinsic-state-spaces.md) and [State and measure duality](../../investigations/backlog/state-measure-duality.md).

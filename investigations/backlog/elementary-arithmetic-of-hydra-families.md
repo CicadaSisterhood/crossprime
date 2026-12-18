@@ -49,7 +49,7 @@ Questions for the first pass:
 
 - Which coefficient congruences force every output into one selector class? What changes if the two branches force opposite classes?
 - When both labels occur, how often does the full integer system exclude a predecessor that the first-coordinate test permits?
-- Compare odd and even $\det A_j$ with the local pullback criterion in the [correspondence note](correspondence-after-task009.md). Separate obstructions at 2 from divisibility failures at unrelated primes.
+- Compare odd and even $\det A_j$ with the local pullback criterion in the [correspondence note](../../docs/research/correspondence-after-task009.md). Separate obstructions at 2 from divisibility failures at unrelated primes.
 - If extending to two steps, track the same intermediate point through both edges. Two separately realizable transitions between labels need not concatenate.
 
 ## Experiment 2 — Design a family from a desired false positive

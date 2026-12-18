@@ -20,7 +20,7 @@ For a measurable arithmetic realization $\pi$, two histories over one endpoint h
 
 ## A test with an exact answer
 
-Use the Task 009 system from [Correspondence after Task 009](correspondence-after-task009.md). At the place $A$ over 3 the common linear part contracts by at least a factor of three per digit. The coding map $X_A$ exists on every binary stream and is continuous by uniform contraction and bounded translations. Let $Z$ be a fair stream, $\theta$ the digit shift, and $u_n=01^{n-1}$.
+Use the Task 009 system from [Correspondence after Task 009](../../docs/research/correspondence-after-task009.md). At the place $A$ over 3 the common linear part contracts by at least a factor of three per digit. The coding map $X_A$ exists on every binary stream and is continuous by uniform contraction and bounded translations. Let $Z$ be a fair stream, $\theta$ the digit shift, and $u_n=01^{n-1}$.
 
 Condition on the first $n$ digits being $u_n$. Coupling the remaining digits to an independent fair tail $Y$ gives
 

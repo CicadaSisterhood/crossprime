@@ -4,6 +4,8 @@ Crossprime · Research ground · 17 December 2026
 
 **Status.** Exploratory note for both post-RCPT research streams. The arguments below are paper deductions, without Lean verification or a priority claim. This note commissions no implementation.
 
+> **Correction, 18 December.** In §5 use [W02](../../docs/research/claim-provenance.md#controls), with $B_1(a,b)=(3(a-1)/2,3b)$. Task 004's original $3b/2$ fails even on $(1,1)$. The second control is now verified for the two Task 009 readings.
+
 ## The question
 
 Can we recover the values that matter to the Correspondence Principle by studying periodic words at finite resolution, before taking a Haar limit?

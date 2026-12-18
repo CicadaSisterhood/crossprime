@@ -6,7 +6,7 @@ Crossprime · Research ground · 17 December 2026
 
 ## What would an intermediate space have to do?
 
-The [correspondence review](correspondence-after-task009.md) asks how a formal periodic tail could certify a genuine orbit. An auxiliary set with good inverse images suffices for one proof. A space intended to represent the dynamics has a different burden. It must say which histories exist, which histories can be distinguished and what survives arithmetic evaluation.
+The [correspondence review](../../docs/research/correspondence-after-task009.md) asks how a formal periodic tail could certify a genuine orbit. An auxiliary set with good inverse images suffices for one proof. A space intended to represent the dynamics has a different burden. It must say which histories exist, which histories can be distinguished and what survives arithmetic evaluation.
 
 The seminar objection is fundamental. There is no a priori reason for a suitable object to lie between $O=\mathcal O_K$ and $K$ under inclusion. It may have multiple states over one point, no multiplication, a partial evaluation map or poor separation properties. Even the choice of topology needs justification. Judge each proposal by what it preserves and what it costs.
 
