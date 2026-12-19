@@ -1,0 +1,1476 @@
+# Directed literature review
+**Question** Are there any open problems in the literature surrounding this researchbase that we are currently able to solve with only a possible handful of unproven intermediate results? Do not implement anything or write anything to the repository, just do a writeup here in the session.
+(Dec 18, 2026)
+
+# Open problems within reach of Crossprime
+
+**My assessment is yes.** There are some genuinely interesting questions in the surrounding literature for which our existing mathematical understanding appears sufficient to produce answers, potentially with only a handful of intermediate results.
+
+More interestingly, during this investigation I found what appear to be informal solutions to two explicitly posed questions in the literature, together with a natural impossibility theorem complementing one of them.
+
+They concern the relationship between symbolic dynamics, arithmetic realization, and periodicity. They are remarkably close to the conceptual distinctions that have emerged from our investigation of Siegel's correspondence principle.
+
+I would distinguish these opportunities from repairing Siegel's theorem itself, which is also promising but constitutes a somewhat different kind of research contribution.
+
+This is a mathematical reconnaissance report. I have neither implemented anything nor written anything to the repository. The arguments below are informal, independently developed deductions. I have not established priority or exhaustively excluded subsequent solutions in the literature.
+
+---
+
+## 1. Executive assessment
+
+| Problem | Source | Assessment | Estimated substantial intermediate results |
+|---|---|---|---:|
+| A system in which every rational \(p\)-adic integer eventually has zero digits, preserving ordinary integers | Weitzer, Question 14 | **Apparent solution** | 2–3 |
+| Impossibility of the preceding property for polynomial systems | Weitzer, Question 14, natural subclass | **Apparent negative solution** | 2–3 |
+| Factorization of the Collatz system into systems with known ultimately periodic sets | Weitzer, Question 6 | **Apparent solution in the unrestricted category** | 2–3 |
+| Structure of periodic and ultimately periodic sets of affine systems | Weitzer, Questions 11–12 | Strong partial results available | 2–4 |
+| Explicit aperiodic expansions with prescribed symbolic structure | Weitzer, Question 13 | Accessible, although some readings are elementary | 1–3 |
+| Corrected correspondence principle for rational-linear Hydra maps | Siegel, Theorem 6.1 | Strong research opportunity | 4–7 |
+| Characterization of arithmetic wrong-value exclusion | Siegel and our counterexamples | Strong original research opportunity | 3–6 |
+| Classical rational \(2\)-adic periodicity conjecture | Bernstein–Lagarias | No credible short route presently | Unknown |
+| General mixed-type polynomial periodicity conjectures | Weitzer, §7 | No credible short route presently | Unknown |
+
+These estimates count mathematical ingredients of some substance. They are not estimates of Lean implementation effort.
+
+The first three entries are particularly interesting because they involve questions explicitly raised by another researcher.
+
+---
+
+# Part I. Explicit open questions in the literature
+
+## 2. A particularly relevant source we should examine more closely
+
+Mario Weitzer's paper
+
+> **An introduction to \(p\)-adic systems: A new kind of number systems inspired by the Collatz \(3n+1\) conjecture**
+
+[arXiv:1911.09624](https://arxiv.org/abs/1911.09624) · [Full text](https://arxiv.org/pdf/1911.09624)
+
+is already represented in our annotated bibliography, primarily because of its treatment of symbolic coding and finite digit observations.
+
+However, its final research questions deserve independent attention.
+
+Weitzer develops a theory in which a piecewise-defined \(p\)-adic dynamical system produces digit expansions satisfying a block property. In the binary case this includes the familiar Collatz parity encoding.
+
+The particularly relevant observation is that these systems can be studied through three related objects:
+
+- A dynamical system on \(\mathbb Z_p\).
+- A compatible digit expansion.
+- A congruence-preserving permutation of \(\mathbb Z_p\) that preserves the first digit.
+
+This is extremely close to our investigations of selector dynamics, symbolic reconstruction, Bernstein transport, and arithmetic admissibility.
+
+Weitzer explicitly asks a collection of research questions on pp. 89–92. Several of them become quite approachable when viewed through the distinctions we have already developed.
+
+I will use the following notation throughout.
+
+Let
+
+\[
+R_p=\mathbb Q\cap\mathbb Z_p
+\]
+
+and let
+
+\[
+S(x)=\frac{x-[x]_p}{p}
+\]
+
+be the ordinary \(p\)-adic digit shift.
+
+Here \([x]_p\) denotes the least nonnegative representative of \(x\bmod p\).
+
+For a digit-encoding isometry
+
+\[
+h:\mathbb Z_p\longrightarrow\mathbb Z_p
+\]
+
+satisfying
+
+\[
+h(x)\equiv x\pmod p,
+\]
+
+define
+
+\[
+T_h=h^{-1}\circ S\circ h.
+\]
+
+By construction, the itinerary of \(x\) under \(T_h\) is exactly the ordinary base-\(p\) digit expansion of \(h(x)\).
+
+In particular,
+
+\[
+\operatorname{UPer}(T_h)=h^{-1}(R_p),
+\]
+
+and
+
+\[
+\operatorname{EventuallyZero}(T_h)
+=
+h^{-1}(\mathbb N_0).
+\]
+
+This is the central mechanism behind the following results.
+
+The necessary coding framework is established in Weitzer's paper, particularly §3 and Lemma 3.20.
+
+---
+
+## 3. Question 14 — Can all rational \(p\)-adic integers eventually terminate?
+
+### 3.1 The literature problem
+
+On p. 92, Question 14, Weitzer asks whether there is a sufficiently nice \(p\)-adic system in which every rational \(p\)-adic integer has an expansion eventually consisting entirely of zeros.
+
+He explicitly suggests membership in a recognizable class or preservation of ordinary integers as possible criteria for niceness.
+
+[Primary source, pp. 91–92](https://arxiv.org/pdf/1911.09624#page=92)
+
+Weitzer already explains how unrestricted digit-table constructions can prescribe periodic tails on countable sets. Consequently, obtaining eventual termination alone would add little.
+
+The additional arithmetic requirement is what makes this interesting.
+
+### 3.2 Proposed theorem
+
+I believe we can prove the following.
+
+**Theorem A — Integer-preserving rational termination.**
+
+For every prime \(p\), there exists a \(p\)-adic system
+
+\[
+T:\mathbb Z_p\longrightarrow\mathbb Z_p
+\]
+
+such that
+
+1. \(T(\mathbb Z)\subseteq\mathbb Z\).
+2. \(T(R_p)\subseteq R_p\).
+3. \(T(0)=0\).
+4. For every \(x\in R_p\), there exists \(n\geq 0\) such that
+   \[
+   T^n(x)=0.
+   \]
+5. Conversely, if \(T^n(x)=0\) for some \(n\), then \(x\in R_p\).
+
+Thus we would obtain the exact equality
+
+\[
+\boxed{
+R_p=\bigcup_{n\geq 0}T^{-n}(\{0\}).
+}
+\]
+
+This is slightly stronger than the stated eventual-zero requirement.
+
+### 3.3 Intermediate result I — A colored extension lemma
+
+Suppose we have two finite collections of pairwise disjoint countable dense subsets
+
+\[
+A_1,\ldots,A_k\subseteq\mathbb Z_p
+\]
+
+and
+
+\[
+B_1,\ldots,B_k\subseteq\mathbb Z_p.
+\]
+
+Then there exists a surjective isometry
+
+\[
+h:\mathbb Z_p\longrightarrow\mathbb Z_p
+\]
+
+such that
+
+\[
+h(A_i)=B_i
+\]
+
+for every \(i\), and
+
+\[
+h(x)\equiv x\pmod p.
+\]
+
+We can also require \(h(0)=0\), provided the prescribed memberships are compatible.
+
+#### Proof idea
+
+Enumerate the distinguished points on each side.
+
+Construct finite partial isometries by alternating between extending their domains and extending their ranges.
+
+Suppose a finite partial isometry has already been constructed and we wish to assign an image to a new point \(x\in A_i\).
+
+Its distances from the finitely many existing points determine a nonempty open region of allowable images. This follows from the homogeneous rooted-tree structure of \(\mathbb Z_p\).
+
+Because \(B_i\) is dense, we can choose an unused point of the appropriate color inside that region.
+
+The reverse extension is identical.
+
+The resulting correspondence is an isometry between dense subsets, and completeness provides a unique extension to the entire space.
+
+This is a standard kind of ultrametric back-and-forth argument. I do not claim novelty for this lemma.
+
+### 3.4 Intermediate result II — A suitable arithmetic partition
+
+We need a partition of the nonnegative integers into two dense subsets, one of which is invariant under the ordinary digit shift.
+
+Choose
+
+\[
+B_1=\{0\}\cup
+\left\{
+n>0:
+\text{the leading base-}p\text{ digit of }n\text{ is }1
+\right\}
+\]
+
+when \(p\geq 3\).
+
+Then both \(B_1\) and its complement in \(\mathbb N_0\) are dense in \(\mathbb Z_p\), and
+
+\[
+S(B_1)\subseteq B_1.
+\]
+
+For \(p=2\), all positive integers have leading digit \(1\), so use the leading two digits instead:
+
+\[
+B_1=\{0,1\}\cup
+\{n\geq 2:\text{the binary expansion begins with }10\}.
+\]
+
+Again,
+
+\[
+S(B_1)\subseteq B_1,
+\]
+
+and both sets are dense.
+
+The reason for density is elementary. A finite prescribed collection of low-order digits can always be completed by adding the desired high-order digits.
+
+### 3.5 Completing the construction
+
+Take
+
+\[
+A_1=\mathbb Z,
+\qquad
+A_2=R_p\setminus\mathbb Z,
+\]
+
+and
+
+\[
+B_2=\mathbb N_0\setminus B_1.
+\]
+
+Apply the colored extension lemma to obtain an isometry \(h\) satisfying
+
+\[
+h(\mathbb Z)=B_1,
+\]
+
+\[
+h(R_p\setminus\mathbb Z)=B_2,
+\]
+
+and
+
+\[
+h(0)=0.
+\]
+
+Consequently,
+
+\[
+h(R_p)=\mathbb N_0.
+\]
+
+Now define
+
+\[
+T=h^{-1}\circ S\circ h.
+\]
+
+For every ordinary integer \(x\),
+
+\[
+h(x)\in B_1.
+\]
+
+Shift invariance gives
+
+\[
+S(h(x))\in B_1,
+\]
+
+so
+
+\[
+T(x)\in\mathbb Z.
+\]
+
+Similarly,
+
+\[
+\begin{aligned}
+T^n(x)=0
+&\iff S^n(h(x))=0\\
+&\iff h(x)\in\mathbb N_0
+\quad\text{for some }n\\
+&\iff x\in R_p.
+\end{aligned}
+\]
+
+This supplies the claimed result.
+
+### 3.6 Assessment
+
+**I think this is a serious candidate for a complete answer to one explicit interpretation of Question 14.**
+
+The constructed system has several meaningful properties:
+
+- It preserves ordinary integers.
+- It preserves rational \(p\)-adic integers.
+- It is topologically conjugate to the digit shift.
+- Every rational orbit terminates.
+- Its complete terminating set is determined exactly.
+
+The limitation is that the construction currently uses a general isometry. We have not shown that it possesses a simple finite branch formula, polynomial presentation, or efficient evaluation algorithm.
+
+That distinction becomes particularly valuable in the next problem.
+
+---
+
+# 4. Question 14 again — A polynomial impossibility theorem
+
+I find this direction even more mathematically compelling.
+
+Weitzer asks for a nice system with universal rational termination. One obvious interpretation of niceness is a finite collection of polynomial branches.
+
+Our cross-prime perspective suggests that such a system should be impossible.
+
+### 4.1 Proposed theorem
+
+**Theorem B — Cross-prime obstruction to polynomial termination.**
+
+Let \(p\) be prime. Suppose
+
+\[
+T:\mathbb Z_p\longrightarrow\mathbb Z_p
+\]
+
+is a \(p\)-adic system whose effective state transitions are drawn from a finite collection of nonconstant polynomials
+
+\[
+P_1,\ldots,P_m\in\mathbb Q[X].
+\]
+
+Then there exists some
+
+\[
+x\in\mathbb Q\cap\mathbb Z_p
+\]
+
+whose digit expansion is not eventually zero.
+
+Indeed, there are infinitely many such rational inputs.
+
+More generally, no finite set of rational terminal states can attract every rational \(p\)-adic integer in finitely many steps.
+
+### 4.2 The mathematical mechanism
+
+Choose an auxiliary prime
+
+\[
+q\neq p
+\]
+
+which avoids:
+
+- Every denominator of every polynomial coefficient.
+- Every numerator of every nonzero leading coefficient.
+- The denominators of the proposed rational terminal states.
+
+Only finitely many primes are excluded.
+
+At such a prime, every branch polynomial has integral coefficients and unit leading coefficient.
+
+Consequently, whenever
+
+\[
+|x|_q>1,
+\]
+
+we have the exact identity
+
+\[
+\boxed{
+|P_j(x)|_q=|x|_q^{\deg P_j}.
+}
+\]
+
+This follows from strict domination of the highest-degree term in the non-Archimedean norm.
+
+In particular,
+
+\[
+|P_j(x)|_q>1.
+\]
+
+Thus the exterior region
+
+\[
+E_q=\{x\in\mathbb Q:|x|_q>1\}
+\]
+
+is forward invariant under every possible branch.
+
+Now choose
+
+\[
+x=\frac1q.
+\]
+
+Because \(q\neq p\),
+
+\[
+x\in R_p.
+\]
+
+However,
+
+\[
+|x|_q=q>1.
+\]
+
+Therefore every point in its orbit remains \(q\)-adically exterior, and no point of the orbit can equal any of the prescribed \(q\)-integral terminal states.
+
+This proves the assertion about finite rational terminal sets.
+
+### 4.3 Does eventual zero necessarily correspond to a rational terminal state?
+
+This requires one additional observation.
+
+The block property guarantees that at most one point has the all-zero itinerary.
+
+Call it \(z\).
+
+It is necessarily fixed by \(T\), since shifting the all-zero itinerary leaves it unchanged.
+
+Suppose every rational input has an eventually zero itinerary. In particular, the orbit of \(0\) must eventually reach \(z\).
+
+Because the branches have rational coefficients,
+
+\[
+T^n(0)\in\mathbb Q
+\]
+
+for every \(n\). Hence
+
+\[
+z\in\mathbb Q.
+\]
+
+The preceding argument now applies to the singleton terminal set \(\{z\}\).
+
+This gives the contradiction.
+
+### 4.4 Compatibility with Weitzer's polynomial convention
+
+Weitzer sometimes presents the system through polynomials before residue removal and division by \(p\).
+
+An effective transition can therefore have the form
+
+\[
+x\longmapsto
+\frac{F_j(x)-r}{p},
+\]
+
+where
+
+\[
+r\in\{0,\ldots,p-1\}.
+\]
+
+For rational polynomial \(F_j\), this still gives a finite collection of rational polynomials. Our argument applies unchanged after expanding the branch collection.
+
+Constant branches are incompatible with the block property on a nonempty open selector domain, since they collapse distinct inputs having the same initial digit.
+
+### 4.5 A stronger possible generalization
+
+There is also a plausible route to removing the rational-coefficient restriction entirely.
+
+Let \(K\) be the field generated over \(\mathbb Q\) by the finitely many polynomial coefficients. It is a finitely generated field of characteristic zero.
+
+The relevant intermediate result would be the existence of suitable extensions of auxiliary prime valuations to \(K\) at which the coefficients are integral and the leading coefficients are units.
+
+Alternatively, one can work with finitely generated rings and integrality.
+
+The idea is that if every rational input eventually reaches one fixed terminal point, then every such rational input is integral over a single finitely generated coefficient ring after adjoining the inverses of finitely many leading coefficients.
+
+One should then be able to exclude the simultaneous inclusion of reciprocals of every rational prime.
+
+I regard this as a promising extension requiring a careful commutative-algebra argument. The rational-coefficient result already has a direct proof.
+
+### 4.6 Why this is particularly relevant to Crossprime
+
+This argument is a direct use of the phenomenon underlying our wrong-value investigations.
+
+We start with dynamics selected at one prime \(p\), then detect an obstruction at an auxiliary prime \(q\).
+
+The selector cannot see the obstruction, but the global arithmetic state retains it indefinitely.
+
+This is precisely the sort of transferable cross-prime mechanism the research program is trying to identify.
+
+### 4.7 What Theorems A and B say together
+
+Taken together, the two proposed theorems would establish a clean separation.
+
+| Class of system | Can every rational input terminate? |
+|---|---|
+| Unrestricted \(p\)-adic system | Yes |
+| Integer-preserving \(p\)-adic system | Yes, by Theorem A |
+| Finite rational polynomial branches | No, by Theorem B |
+| Finite rational affine branches | No, as a special case |
+| General polynomial coefficients in \(\mathbb Q_p\) | Promising negative extension, pending verification |
+| Finite rational-function branches | Separate question |
+
+The rational-function case is particularly interesting because denominators depending on the state can destroy the exterior-invariance argument.
+
+**This pair of results would be my first recommendation for a focused mathematical investigation.**
+
+---
+
+# 5. Question 6 — Factorizing Collatz into systems with known periodicity
+
+This is perhaps the most surprising opportunity.
+
+### 5.1 The literature problem
+
+In Question 6, p. 90, Weitzer asks whether the classical Collatz system can be expressed as a product, under his group operation on \(p\)-adic systems, of other systems whose ultimately periodic points are known.
+
+[Primary source, Question 6](https://arxiv.org/pdf/1911.09624#page=90) · [Group operation, Lemma 3.20](https://arxiv.org/pdf/1911.09624#page=20)
+
+The qualification concerning polynomial systems is optional in his formulation.
+
+I believe the unrestricted existence question has a fairly general solution.
+
+### 5.2 Proposed theorem
+
+**Theorem C — Factorization with prescribed ultimately periodic sets.**
+
+Let \(F\) be a \(p\)-adic system with digit-encoding isometry
+
+\[
+f:\mathbb Z_p\longrightarrow\mathbb Z_p.
+\]
+
+Suppose that its ultimately periodic set is contained in \(R_p\).
+
+Then, with respect to the standard digit system \(G\), there exist two \(p\)-adic systems \(F_1,F_2\) such that
+
+\[
+F=F_2\circ_G F_1,
+\]
+
+and the ultimately periodic sets of both factors are explicitly prescribed countable dense subsets of \(\mathbb Z_p\).
+
+In particular, such a factorization exists for the classical shortened Collatz system.
+
+### 5.3 The essential observation
+
+Write
+
+\[
+U=f^{-1}(R_p).
+\]
+
+We know that \(U\) is countable and dense.
+
+For the Collatz system we also know
+
+\[
+U\subseteq R_2.
+\]
+
+This is the established direction of the rational periodicity relationship. An eventually periodic parity vector yields a rational \(2\)-adic input by the inverse parity formula.
+
+The reverse inclusion is the difficult conjecture.
+
+See Bernstein and Lagarias, [The \(3x+1\) Conjugacy Map](https://doi.org/10.4153/CJM-1996-060-x).
+
+Now choose an explicitly known irrational element
+
+\[
+\alpha\in\mathbb Z_p\setminus\mathbb Q.
+\]
+
+For example, one may use the \(p\)-adic number with nonzero digits at factorially increasing positions,
+
+\[
+\alpha=\sum_{k=2}^{\infty}p^{k!}.
+\]
+
+Its digit sequence is not eventually periodic.
+
+Define
+
+\[
+C=\alpha+R_p.
+\]
+
+This is a countable dense set consisting entirely of irrational \(p\)-adic integers.
+
+Consequently,
+
+\[
+C\cap U=\varnothing.
+\]
+
+### 5.4 Constructing the factors
+
+Apply the colored extension lemma from Theorem A to the two pairs
+
+\[
+(C,U)
+\]
+
+and
+
+\[
+(R_p,C).
+\]
+
+They are pairs of disjoint countable dense sets.
+
+We obtain an isometry \(h\), preserving first digits, such that
+
+\[
+h(C)=R_p
+\]
+
+and
+
+\[
+h(U)=C.
+\]
+
+Define
+
+\[
+f_1=h,
+\qquad
+f_2=f\circ h^{-1}.
+\]
+
+Clearly,
+
+\[
+f_2\circ f_1=f.
+\]
+
+Both \(f_1\) and \(f_2\) are first-digit-preserving isometries, so they correspond to legitimate \(p\)-adic systems under Weitzer's group construction.
+
+The ultimately periodic set of the first factor is
+
+\[
+\begin{aligned}
+\operatorname{UPer}(F_1)
+&=f_1^{-1}(R_p)\\
+&=h^{-1}(R_p)\\
+&=C.
+\end{aligned}
+\]
+
+The ultimately periodic set of the second factor is
+
+\[
+\begin{aligned}
+\operatorname{UPer}(F_2)
+&=f_2^{-1}(R_p)\\
+&=h(f^{-1}(R_p))\\
+&=h(U)\\
+&=C.
+\end{aligned}
+\]
+
+Hence
+
+\[
+\boxed{
+\operatorname{UPer}(F_1)
+=
+\operatorname{UPer}(F_2)
+=
+\alpha+R_p.
+}
+\]
+
+This gives both factors exactly the same explicitly describable ultimately periodic set.
+
+### 5.5 The Collatz specialization
+
+For the shortened Collatz map,
+
+\[
+T(x)=
+\begin{cases}
+x/2,&x\equiv0\pmod2,\\
+(3x+1)/2,&x\equiv1\pmod2,
+\end{cases}
+\]
+
+take
+
+\[
+f=Q_\infty,
+\]
+
+the parity encoding.
+
+The known inclusion
+
+\[
+Q_\infty^{-1}(R_2)\subseteq R_2
+\]
+
+is sufficient for the argument.
+
+We therefore obtain the proposed factorization with
+
+\[
+\operatorname{UPer}(F_1)
+=
+\operatorname{UPer}(F_2)
+=
+\alpha+(\mathbb Q\cap\mathbb Z_2).
+\]
+
+No assumption of the Collatz conjecture or the rational periodicity conjecture is necessary.
+
+### 5.6 An important limitation
+
+The constructed factors depend on the actual set \(U\), even though we do not need a classification of its elements to prove the existence of the isometry.
+
+That means the argument establishes an existence theorem. It does not automatically produce two computationally convenient branch formulas.
+
+There is also a potentially useful refinement here. For classical Collatz, the set \(U\) can be enumerated through eventually periodic parity words and their rational inverse images. Thus the construction may admit an effective presentation even without a decision procedure for rational periodicity.
+
+That refinement deserves a separate proof.
+
+### 5.7 Why this matters
+
+There is a fairly striking consequence.
+
+Under Weitzer's unrestricted group operation, it appears possible to factor Collatz into two systems for which **every rational \(p\)-adic integer has an aperiodic expansion**, while their product has many known rational periodic points.
+
+This demonstrates that ultimate periodicity behaves very poorly under the transported group operation.
+
+It may explain why understanding the individual factors is insufficient for recovering the arithmetic dynamics of their product.
+
+That is an independently valuable structural observation.
+
+---
+
+# 6. Questions 11 and 12 — The arithmetic structure of periodic sets
+
+Weitzer also asks about the structure, symmetries, and invariants of periodic, ultimately periodic, and aperiodic sets.
+
+[Primary source, pp. 91–92](https://arxiv.org/pdf/1911.09624#page=91)
+
+These are broad research questions, so we should identify precise subproblems that our machinery can actually resolve.
+
+## 6.1 Rational affine systems and denominator restrictions
+
+Consider a system with effective branches
+
+\[
+B_j(x)=\frac{a_jx+b_j}{p},
+\]
+
+where
+
+\[
+a_j,b_j\in\mathbb Z,
+\qquad
+\gcd(a_j,p)=1.
+\]
+
+For a word \(w\) of length \(n\), its composition has the form
+
+\[
+B_w(x)=\frac{A_wx+C_w}{p^n}.
+\]
+
+If \(x\) is fixed by that composition, then
+
+\[
+(p^n-A_w)x=C_w.
+\]
+
+Thus every periodic point has the form
+
+\[
+x=\frac{C_w}{p^n-A_w}.
+\]
+
+Under these hypotheses the denominator is nonzero.
+
+This is familiar cycle-equation territory. The promising additional question is how the possible denominators vary over all periodic words.
+
+## 6.2 Proposed structural result
+
+Fix a prime \(q\neq p\) avoiding all the \(a_j\).
+
+Every branch is then a \(q\)-adic affine isometry.
+
+Consequently, on the exterior region,
+
+\[
+v_q(B_j(x))=v_q(x)
+\qquad
+\text{whenever }v_q(x)<0.
+\]
+
+Therefore every denominator stratum
+
+\[
+D_{q,k}
+=
+\{x\in R_p:v_q(x)=-k\}
+\]
+
+is forward invariant.
+
+This immediately produces the necessary condition
+
+\[
+q^k\mid p^n-A_w
+\]
+
+for a periodic orbit in \(D_{q,k}\).
+
+Equivalently,
+
+\[
+A_w\equiv p^n\pmod{q^k}.
+\]
+
+For the shortened Collatz system, this specializes to
+
+\[
+\boxed{
+3^{m(w)}\equiv2^{n}\pmod{q^k},
+}
+\]
+
+where \(m(w)\) counts the odd steps of the period.
+
+There is a natural research program here involving:
+
+- Which denominator strata admit periodic points.
+- Which symbolic words occur in each stratum.
+- How the possible period lengths depend on the auxiliary prime.
+- Whether the arithmetic restrictions determine meaningful invariant decompositions.
+- Whether such decompositions persist under conjugacies and changes of presentation.
+
+Some of these observations are elementary consequences of standard affine dynamics. I have not established which refinements are new.
+
+The attractive feature is that we already have much of the conceptual infrastructure necessary to ask and answer them.
+
+---
+
+# 7. Question 13 — Prescribed aperiodic digit expansions
+
+Weitzer asks for examples of rational-linear polynomial systems and \(p\)-adic inputs whose expansions equal known aperiodic sequences, explicitly mentioning Thue–Morse.
+
+[Primary source, Question 13](https://arxiv.org/pdf/1911.09624#page=92)
+
+There is an immediate construction using the inverse parity map.
+
+Let
+
+\[
+t_0,t_1,t_2,\ldots
+\]
+
+be the Thue–Morse sequence and define
+
+\[
+z_{\mathrm{TM}}=\sum_{n\geq0}t_n2^n.
+\]
+
+Let
+
+\[
+d_0<d_1<d_2<\cdots
+\]
+
+be the positions of its ones.
+
+Then the Bernstein inverse gives
+
+\[
+x_{\mathrm{TM}}
+=
+-\sum_{j\geq0}
+\frac{2^{d_j}}{3^{j+1}}.
+\]
+
+By construction,
+
+\[
+Q_\infty(x_{\mathrm{TM}})=z_{\mathrm{TM}}.
+\]
+
+Thus the Collatz itinerary of \(x_{\mathrm{TM}}\) is exactly Thue–Morse.
+
+This appears to satisfy the literal existence formulation, although I suspect the intended objective is to identify an input having an independently meaningful arithmetic description.
+
+The genuinely substantial questions would include:
+
+1. Is \(x_{\mathrm{TM}}\) rational?
+2. Is it algebraic?
+3. Is it transcendental?
+4. Does it satisfy a useful functional equation?
+5. Can its arithmetic properties be related to a numen evaluated on the same symbolic sequence?
+
+I would be particularly cautious about the first question. Establishing rationality would provide a counterexample to the rational \(2\)-adic periodicity conjecture, since its parity sequence is aperiodic.
+
+The automatic structure of Thue–Morse makes this a potentially attractive investigation, but I would not place the arithmetic classification among our immediately solvable problems.
+
+---
+
+# Part II. Problems arising directly from our research
+
+## 8. A corrected rational-linear Hydra correspondence principle
+
+This is where our existing repository has the strongest direct advantage.
+
+Our current research has already established the failure of two precise interpretations of Siegel's Theorem 6.1.
+
+The relevant source is:
+
+Maxwell C. Siegel, [The Hydra Map and Numen Formalisms for Collatz-Type Problems, arXiv:2601.17030v5](https://arxiv.org/abs/2601.17030v5), especially pp. 19–20.
+
+I consulted the pinned local v5 source. The precise versioned PDF was inaccessible through the web interface during this investigation.
+
+The repository's present position is substantially more advanced than simply possessing a counterexample.
+
+We have identified several logically distinct components of the proposed correspondence.
+
+| Component | Current position |
+|---|---|
+| Equality between selected branch and actual dynamics | Understood |
+| Formal composition of unrestricted branches | Understood |
+| Rational codes and ultimately periodic words | Understood |
+| Width-sensitive composition | Identified |
+| Analytic convergence across truncation widths | Partially developed |
+| Prefix deletion and global tail extraction | Identified |
+| Arithmetic admissibility of intermediate states | Principal obstruction |
+| Visibility of cycles with entirely zero itineraries | Separate obstruction |
+| Sufficiency of operator-norm expansion | Refuted in relevant concrete readings |
+
+The question now is whether these findings can be assembled into a useful positive theorem.
+
+I think they probably can.
+
+### 8.1 A candidate intermediate theorem
+
+Let \(V\) be a finite-dimensional rational vector space and \(L\) a full lattice.
+
+Suppose an arithmetic dynamical system is defined by affine branches
+
+\[
+B_j(x)=A_jx+c_j,
+\]
+
+with exact selection
+
+\[
+L\cap B_j^{-1}(L)=L_j,
+\]
+
+where \(L_j\) is the selector cell belonging to label \(j\).
+
+Impose the stronger backward-integrality hypothesis
+
+\[
+\boxed{
+B_j^{-1}(L)\subseteq L.
+}
+\]
+
+Then any unrestricted branch word whose final value belongs to \(L\) must have remained in \(L\) at every intermediate step.
+
+Indeed, if
+
+\[
+x_n=B_{j_n}(x_{n-1})\in L,
+\]
+
+then
+
+\[
+x_{n-1}\in B_{j_n}^{-1}(L)\subseteq L.
+\]
+
+Exact selection now gives
+
+\[
+x_{n-1}\in L_{j_n}.
+\]
+
+Induct backwards.
+
+The resulting symbolic history agrees with the actual arithmetic dynamics.
+
+One should emphasize that global backward integrality is a strong sufficient condition. Many interesting scalar examples instead use a local exterior barrier at the selector prime.
+
+### 8.2 What remains to obtain a correspondence theorem
+
+I would organize the remaining proof around six lemmas.
+
+**Lemma 1.** Width-sensitive word composition and repetition.
+
+**Lemma 2.** Rational symbolic addresses admit the appropriate ultimately periodic decomposition.
+
+**Lemma 3.** Analytic convergence along all truncation widths identifies the limiting periodic tail.
+
+**Lemma 4.** Compatible inverse prefix actions recover a global tail from a global endpoint.
+
+**Lemma 5.** A suitable backward-integrality or exterior-invariance condition forces symbolic histories to be admissible.
+
+**Lemma 6.** Final transport around the periodic orbit establishes the claimed arithmetic periodicity.
+
+A separate forward theorem would need to account for cycles whose selector itineraries are identically zero.
+
+Much of this architecture is already present in our research notes and reconciliation reports.
+
+### 8.3 Is this an open problem in the literature?
+
+Strictly speaking, Siegel presents the correspondence as a theorem.
+
+Our scoped refutations and proposed repairs create a new research problem concerning its valid range and corrected hypotheses.
+
+I would describe this as a **literature-derived correction and classification problem**, independently valuable regardless of whether the author has subsequently addressed it.
+
+---
+
+# 9. A sharper classification of wrong-value exclusion
+
+Our investigation into integral wrong values contains a particularly promising algebraic question.
+
+Recall the exact selector relation
+
+\[
+L\cap B_j^{-1}(L)=b_j+J.
+\]
+
+Suppose that
+
+\[
+B_j(x)=A_jx+c_j.
+\]
+
+The full inverse image of the lattice is an affine lattice
+
+\[
+B_j^{-1}(L)=u_j+A_j^{-1}L.
+\]
+
+If the selected coset is nonempty, then one may choose its representative \(b_j\) as the base point.
+
+Consequently,
+
+\[
+B_j^{-1}(L)
+=
+b_j+A_j^{-1}L.
+\]
+
+Intersecting with \(L\) gives
+
+\[
+J=L\cap A_j^{-1}L.
+\]
+
+This reduces the question of exterior re-entry to a relationship between two lattices.
+
+## 9.1 Proposed equivalence
+
+Under the preceding assumptions,
+
+\[
+B_j^{-1}(L)\subseteq L
+\]
+
+if and only if
+
+\[
+A_j^{-1}L\subseteq L.
+\]
+
+Using the intersection identity, this is equivalent to
+
+\[
+\boxed{
+A_j^{-1}L=J.
+}
+\]
+
+Thus the exact arithmetic property needed for unrestricted backward recovery has a clean linear-algebraic characterization.
+
+## 9.2 A quantitative version
+
+Over a local field, choose Smith normal form for \(A_j\), with elementary-divisor exponents
+
+\[
+e_1,\ldots,e_d.
+\]
+
+The index of the valid selector lattice captures the expanding directions, while the index of the extra inverse-image directions captures the contracting directions.
+
+For \(L=\mathbb Z_q^d\), one obtains
+
+\[
+[L:L\cap A_j^{-1}L]
+=
+q^{\sum_i\max(-e_i,0)}
+\]
+
+and
+
+\[
+[A_j^{-1}L:L\cap A_j^{-1}L]
+=
+q^{\sum_i\max(e_i,0)}.
+\]
+
+The second quantity measures the size of the additional inverse-image cosets lying outside the original lattice.
+
+In particular,
+
+\[
+A_j^{-1}L\subseteq L
+\iff
+e_i\leq0\quad\text{for all }i.
+\]
+
+This gives a much sharper diagnostic than the operator norm.
+
+It also explains geometrically why a branch may have a large operator norm while permitting exterior inputs to return to integrality.
+
+## 9.3 The genuinely difficult part
+
+The local calculation determines which exterior inputs a branch *could* return to the lattice.
+
+It does not determine whether earlier branches can actually reach those exterior inputs.
+
+That leads to the following research question.
+
+> Characterize precisely when the semigroup generated by the unrestricted branches can reach an exterior inverse-image coset from an integral initial state.
+
+This is closely connected to the distinction in `investigations/backlog/integral-wrong-values.md` between incorrect histories, integral endpoints and genuinely incorrect values.
+
+A complete semigroup characterization may be difficult. However, the individual-branch classification, finite-word version, and quantitative defect indices appear immediately accessible.
+
+---
+
+# 10. Numen–Bernstein transport
+
+Your currently open investigation, `numen-bernstein-transport.md`, suggests another direction in which our conceptual position is unusually favorable.
+
+For the shortened Collatz branches,
+
+\[
+B_0(x)=\frac x2,
+\qquad
+B_1(x)=\frac{3x+1}{2},
+\]
+
+the numen and inverse parity maps satisfy opposite branch equations,
+
+\[
+X_3(j+2a)=B_j(X_3(a))
+\]
+
+and
+
+\[
+\Phi(j+2a)=B_j^{-1}(\Phi(a)).
+\]
+
+The same symbolic address drives two different arithmetic operations.
+
+For a finite word
+
+\[
+w=j_0j_1\cdots j_{n-1},
+\]
+
+define
+
+\[
+B_w=B_{j_0}\circ\cdots\circ B_{j_{n-1}}.
+\]
+
+Then the corresponding inverse-branch composition is
+
+\[
+B_{j_0}^{-1}\circ\cdots\circ B_{j_{n-1}}^{-1}
+=
+B_{\operatorname{rev}(w)}^{-1}.
+\]
+
+The reversal is essential.
+
+Now consider a nondegenerate purely periodic word \(w^\infty\), with the appropriate convergence conditions on both sides.
+
+The numen evaluation is the fixed point of \(B_w\).
+
+The Bernstein inverse evaluated at the reversed periodic word is the fixed point of \(B_w^{-1}\).
+
+An invertible map and its inverse have precisely the same fixed points.
+
+Consequently, when the fixed point is unique, we should obtain
+
+\[
+\boxed{
+X_3(w^\infty)
+=
+\Phi(\operatorname{rev}(w)^\infty)
+}
+\]
+
+as an equality of global rational values interpreted in the corresponding completions.
+
+The all-zero word needs separate attention concerning convergence conventions, although both standard seeded evaluations give zero.
+
+### Assessment
+
+This is a very accessible theorem, probably requiring only a few substantive intermediate steps.
+
+Its relationship to existing cycle equations and inverse parity formulas must be investigated before any originality claim.
+
+What makes it valuable is the possibility of extending it to a systematic correspondence between:
+
+- Periodic symbolic measures.
+- Arithmetic cycle points.
+- Reversed-word dynamics.
+- Cross-prime evaluation.
+- Admissible and inadmissible periodic histories.
+
+The fixed-point identity itself is elementary. The broader transport theory may have substantially more content.
+
+---
+
+# Part III. Problems that remain genuinely difficult
+
+## 11. The rational \(2\)-adic periodicity conjecture
+
+The classical question is whether
+
+\[
+Q_\infty(R_2)\subseteq R_2.
+\]
+
+Equivalently, whether every rational \(2\)-adic integer has an ultimately periodic Collatz itinerary.
+
+The reverse implication
+
+\[
+Q_\infty^{-1}(R_2)\subseteq R_2
+\]
+
+is established through inverse parity expansions.
+
+Our proposed factorization theorem does not settle the missing direction.
+
+Nor do the numen correspondence results, since they begin with symbolic histories possessing particular convergence or rationality properties.
+
+The fundamental difficulty remains explaining why an arbitrary rational arithmetic input must produce an eventually periodic symbolic address.
+
+I see no credible way to compress that difficulty into a handful of routine intermediate results at present.
+
+---
+
+## 12. Weitzer's mixed-type conjectures
+
+Weitzer's Question 9, p. 91, contains an especially useful collection of concrete unsolved examples.
+
+These include systems involving polynomial branches such as
+
+\[
+(x^2+x,x)
+\]
+
+and large asymmetric linear multipliers such as
+
+\[
+(1000001x,x).
+\]
+
+[Primary source, p. 91](https://arxiv.org/pdf/1911.09624#page=91)
+
+He also asks whether the expansion of \(27\) in the particular rational-linear system
+
+\[
+\left(\frac{21}{5}x,\frac57x+1\right)
+\]
+
+is ultimately periodic or aperiodic.
+
+This last example is particularly relevant to us because several auxiliary primes can interact with the symbolic selector.
+
+For example, a denominator introduced at one prime may be removed by a later branch.
+
+That kind of competing local behavior is precisely where our investigations into arithmetic wrong values could become useful.
+
+But a credible proof must control the actual itinerary, including its long-term distribution of labels. An analysis of unrestricted branches alone is unlikely to suffice.
+
+I would retain these as ambitious test problems for a mature cross-prime theory.
+
+---
+
+## 13. The polynomial Collatz stopping-time literature
+
+Our existing function-field implementation is another obvious place to search for accessible results.
+
+However, the literature has already advanced beyond several natural targets.
+
+In particular:
+
+- Alon, Behajaina and Paran established an \(O(n^{3/2})\) stopping-time bound for the relevant polynomial Collatz dynamics. [On the stopping time of the Collatz map in \(\mathbb F_2[x]\)](https://www.sciencedirect.com/science/article/pii/S1071579724001126).
+- Manuel Inselmann established the conjectured asymptotic average stopping time with limiting ratio \(2\). [On the average stopping time of the Collatz map in \(\mathbb F_2[x]\)](https://arxiv.org/abs/2401.12781).
+
+Our existing proof of eventual convergence remains useful infrastructure, but it does not by itself place us close to a new quantitative stopping-time theorem.
+
+I would be interested in investigating extremal families, explicit distributions, and exact symbolic classifications. I have not identified a sufficiently well-supported short solution to an outstanding quantitative problem in that literature during this pass.
+
+---
+
+# Part IV. Strategic implications for Crossprime
+
+## 14. A common mathematical theme
+
+Something quite interesting emerges from these candidate results.
+
+The following three objects have increasingly restrictive arithmetic structure:
+
+\[
+\text{Symbolic shift}
+\]
+
+\[
+\downarrow
+\]
+
+\[
+\text{Arbitrary congruence-compatible arithmetic realization}
+\]
+
+\[
+\downarrow
+\]
+
+\[
+\text{Finite algebraic branch realization}.
+\]
+
+The symbolic system permits enormous freedom.
+
+An arbitrary compatible isometry can reorganize countable dense subsets, including rational and irrational points, while preserving every finite congruence structure.
+
+The addition of rational polynomial branches dramatically restricts that freedom. Auxiliary primes impose arithmetic invariants invisible to the selector dynamics.
+
+This gives a precise mathematical expression to something that has been emerging repeatedly in our discussions:
+
+**Complete symbolic information can coexist with substantial arithmetic obstructions.**
+
+Our existing counterexamples exhibit one manifestation of this phenomenon. The proposed solutions to Weitzer's questions exhibit others.
+
+That suggests a broader research objective of characterizing which symbolic systems admit arithmetic realizations of specified complexity.
+
+It connects directly to several of our parked investigations:
+
+| Existing investigation | Relevant proposed result |
+|---|---|
+| Intrinsic state spaces | Symbolically equivalent systems with distinct rational subsets |
+| State–measure duality | Rearrangement of countable Haar-null arithmetic sets |
+| Integral wrong values | Auxiliary-prime exterior invariance |
+| Numen–Bernstein transport | Opposite arithmetic realizations of the same symbolic words |
+| Periodic-word measures | Separation of symbolic sampling from arithmetic realization |
+| Elementary arithmetic of Hydra families | Classification through coefficient rings and local valuations |
+| Trajectory-independent certification | Arithmetic invariants that exclude hitting relations |
+
+This may be a more productive organizing principle than concentrating exclusively on correspondence.
+
+---
+
+## 15. Recommended order of investigation
+
+If we decide to pursue one of these opportunities after the current research freeze, I would recommend the following order.
+
+### First — Universal rational termination
+
+Investigate Theorems A and B together.
+
+The deliverable would be a precise positive construction and a complementary impossibility theorem.
+
+The potential result is unusually clean:
+
+> Every rational \(p\)-adic integer can be made terminating by an integer-preserving \(p\)-adic system, while no finite rational polynomial presentation can accomplish this.
+
+This directly addresses an explicit literature question and gives our cross-prime methodology a natural application.
+
+### Second — Factorization of Collatz
+
+Investigate Theorem C rigorously, including Weitzer's exact conventions for the group operation.
+
+The most interesting strengthened objective would be an effective construction of the two factors.
+
+The existence proof appears considerably easier than constructing an explicit efficient realization.
+
+### Third — The local arithmetic classification
+
+Develop the exact inverse-image lattice criteria and quantitative defect indices.
+
+This would produce reusable machinery for both our own correspondence repair and more general arithmetic dynamics.
+
+### Fourth — Numen–Bernstein periodic transport
+
+Establish the precise periodic-word identity, survey its antecedents, then investigate its extension to ultimately periodic words, measures and more general Hydra systems.
+
+### Fifth — Corrected correspondence
+
+Assemble the arithmetic and analytic machinery into a positive theorem with explicitly scoped hypotheses.
+
+---
+
+## 16. Final assessment
+
+I went into this investigation expecting our most accessible opportunities to be corrections or extensions of Siegel's results.
+
+I now think there is a particularly promising independent opportunity in Weitzer's theory.
+
+**The strongest candidate is Question 14.** It appears to admit both a positive answer under an explicit arithmetic preservation requirement and a negative answer under a natural algebraic restriction.
+
+The factorization question is also surprisingly approachable once one distinguishes symbolic conjugacy from arithmetic realization.
+
+Neither result requires assuming an unresolved Collatz statement.
+
+There is substantial work remaining before treating these as research discoveries. In particular, the proposed proofs need adversarial examination, their precise correspondence with Weitzer's definitions should be independently audited, and a more exhaustive subsequent-literature search is necessary. I found no subsequent solution in the searches performed, which is insufficient to establish that the questions remain open or that these arguments are original.
+
+Nevertheless, **we appear to be in a position to investigate actual answers to explicitly published research questions using mathematical ideas already central to Crossprime.** That is a materially stronger position than simply possessing a collection of interesting analogies or potential research directions.
