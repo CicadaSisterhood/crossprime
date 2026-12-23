@@ -35,4 +35,10 @@ A later independent application, for example deriving FFACC without using its kn
 
 ## Gate and later decisions
 
-Only verification and source-driven corrections proceed during the freeze. Review and acceptance of the evidence base precede a **separate** commission for the five-page LaTeX communiqué, rendered inspection, private preparation and adversarial seminars. The researcher decides gate closure. After reopening, evaluate every parked investigation independently against the literature and alternatives. Only then make a second, strategic roadmap and queue revision preserving this baseline. Obtain explicit approval before any new mathematical tranche.
+**22 December 2026 · Freeze active outside the [Phase I commission](../../prompts/phase-i-claim-audit-and-communique.prompt.md).** The broad seminar sequence is suspended. The following decision sequence preserves the 18 December baseline and historical IDs. It authorizes no later phase.
+
+1. **I.** [Audit, rendered draft and private preparation](../../agent_work_product/phase-i-claim-audit-and-communique-results.md) delivered for review. Targeted adversarial discussion, revisions as needed, acceptance and any release of the freeze remain with the researcher. Circulation is a separate decision.
+2. **II.** After acceptance and a separate commission, evaluate the full portfolio, including the [open-problems survey](Open%20problems%20within%20reach%20of%20Crossprime) and competing opportunities. Only then reconcile the roadmap and queue strategically.
+3. **III.** If subsequently authorized, independently audit the mathematics and literature of the proposed answers to Weitzer’s Question 14 and develop justified results. This is the researcher’s current publication preference. Portfolio evaluation remains open.
+4. **IV.** Contingent on III, consider formalization, manuscript preparation, adversarial review, collaboration and submission. End of January 2027 is a provisional preprint aim.
+5. **V.** Resume the broader programme under the reconciled roadmap and fresh authorization.

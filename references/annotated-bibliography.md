@@ -138,6 +138,8 @@ Mario Weitzer. [An introduction to p-adic systems: A new kind of number systems 
 
 Th. 3.12 p. 16 in context of digit tables and block properties. Tests when digit observations coordinatize input residue classes. Compare D01 and A01. No general verdict on arithmetic recognition at another place.
 
+Phase I, 22 December 2026. See pp. 7–9, (2.23)–(2.31) for the induced transition, restriction, closure and block condition, Lemma 3.15 p. 17 for extension, and Question 14 p. 92 for eventual zero digits on rational inputs. Closure of the induced transition on ordinary integers is one reading of a suggested condition. The source allows composite bases. The project proposals concern prime bases and await independent review. Question 6 p. 90 concerns the system group product, a separate question.
+
 ### RCWA
 
 Stefan Kohl. [Residue Class-Wise Affine Representations of Groups](https://stefan-kohl.github.io/rcwa/slides/gaeta2003poster.pdf). 2003 · Gaeta poster.

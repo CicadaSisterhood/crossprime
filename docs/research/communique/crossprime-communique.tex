@@ -1,0 +1,255 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.24in,textheight=8.88in,top=1.06in,headheight=15pt,headsep=16pt,footskip=33pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{19334A}
+\definecolor{accent}{HTML}{00655F}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Crossprime | When does a digit string describe an orbit?},
+  pdfauthor={Crossprime},pdfsubject={Research communique, review draft}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\subhead}[1]{\par\vspace{4pt}{\color{accent}\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\pageheading}[2]{\pdfbookmark[1]{#2}{p#1}%
+  {\sffamily\bfseries\Large\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\bfseries #1}\enspace}
+\makeatletter
+\def\ps@research{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\color{accent}\sffamily\small\bfseries CROSSPRIME\hfil
+    \normalfont\small\itshape\color{ink}Arithmetic dynamics}\vskip5pt\color{accent}\hrule height .55pt}}%
+  \def\@oddfoot{\color{ink}\sffamily\small Research communiqu\'e\quad\textbar\quad Review draft\hfil 22 December 2026\quad\textbar\quad\textbf{\thepage}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Coding an orbit}{p1}
+{\LARGE\bfseries\color{ink}When does a digit string describe an orbit?\par}
+\vspace{3pt}
+Crossprime began by formalizing parts of Maxwell C. Siegel's theory of Hydra maps and numens \cite{Hydra5} in Lean. A Hydra chooses an affine formula by residue class. Its numen evaluates strings of these formulas without checking the choices. This distinction led us to ask a dynamical question. If a sequence of affine formulas converges to an algebraic integer, what evidence is there that the arithmetic map ever follows those formulas?
+
+Siegel's correspondence principle relates periodic points to integral values of this coding at rational addresses. We find an obstruction in each direction, including a formally verified failure of two readings of the converse. We also study systems whose dynamics can be determined independently of the coding.
+
+\subhead{Two uses of the same branches}
+Take the shortened Collatz map on $\Z$. An even input selects $B_0(y)=y/2$ and an odd input selects $B_1(y)=(3y+1)/2$. Call the assembled map $H$. We can also apply the formulas freely on $\Q$. In the notation of \cite[\S6]{Hydra5}, written with the low digit first, a word $v=j_0\cdots j_{k-1}$ gives
+\[
+ B_v=B_{j_0}\circ\cdots\circ B_{j_{k-1}},\qquad B_v(y)=M_v y+C_v .
+\]
+Thus $10$ applies branch zero first. It sends $2$ to $1$ and back to $2$, in agreement with $H$. On the seed $0$ the same word gives $1/2$, whereas $H^2(0)=0$.
+
+For $\alpha\in\Z_2$ let $\alpha|N$ be its first $N$ digits, with the empty word acting by the identity. The \emph{numen} at a place $L$ of the field $K$ of the formulas is the limit, when it exists,
+\[
+ X_L(\alpha)=\lim_{N\to\infty}\iota_L\bigl(B_{\alpha|N}(0)\bigr),
+ \qquad \iota_L:K\hookrightarrow K_L .
+\]
+Here $K=\Q$ and $\iota_L$ is the embedding into the completion at $L$. The selector uses parity. Convergence can use another prime. Here $B_{10}(y)=3y/4+1/2$ contracts at $3$. Both even and odd widths converge to $\iota_3(2)$ since they iterate this block from $0$ or $B_1(0)$. The repeating address $(10)^\infty$ represents $1/(1-2^2)=-1/3$ in $\Z_2$.
+
+\subhead{Reversing a periodic block \enspace/\enspace Paper argument}
+For these two branches let $Q$ record the successive parities of an actual $2$-adic orbit and $\Phi=Q^{-1}$ \cite[\S1]{BL}. For every nonempty block $v$ of width $k$ with $s$ ones, the multiplier $3^s/2^k$ differs from $1$. Put $r=C_v/(1-3^s/2^k)$ and let $v^{\rm rev}$ reverse the finite block. Then
+\[
+ X_3(v^\infty)=\iota_3(r),\qquad
+ \Phi((v^{\rm rev})^\infty)=\iota_2(r).
+\]
+Indeed $B_v$ contracts at $3$ for $s>0$ and fixes $r$. Each partial block supplies just one of finitely many seeds. For $s=0$ the zero seed stays zero. On the parity side $\Phi(j+2a)=B_j^{-1}(\Phi(a))$, so reversal gives exactly $B_v^{-1}$, with the same unique fixed point.
+
+For an address $uv^\infty$, suppose the cycle and the prefix from $r$ form a genuine integral history. Reading $u$ from right to left then gives $B_u(r)=H^{|u|}(r)$. By continuity $X_3(uv^\infty)=\iota_3(B_u(r))$. The parity address of $B_u(r)$ is the reversed periodic sequence shifted left by $|u|$, a cyclic rotation. The comparison uses one rational witness in two completions. Whether every rational $2$-adic input has eventually periodic parity is a separate question.
+
+\newpage
+\pageheading{2}{What an operator norm can tell us}
+Siegel's generalization allows invertible $F$-linear maps on a finite extension $K/F$ \cite[Defs.~3.3, 5.1]{Hydra5}. For number fields $F=\Q$. Multiplication by a field element is one possibility. A general matrix can stretch different directions by different factors.
+
+\subhead{Simultaneous factorization \enspace/\enspace Lean}
+For any field extension $K/F$, any family of real-valued absolute values $\abs{\cdot}_i$ on $K$, and any $R\in\mathrm{GL}_F(K)$, the following are equivalent.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item $R=\mu U$ for a single $\mu\in K^\times$ and $U\in\mathrm{GL}_F(K)$ preserving every $\abs{\cdot}_i$.
+\item For each $i$ there exists $d_i>0$ with $\abs{Ry}_i=d_i\abs{y}_i$ for every $y\in K$.
+\end{itemize}
+Multiplicativity proves the first implication. Conversely $y=1$ gives $d_i=\abs{R(1)}_i$, so take $\mu=R(1)$ and $U=\mu^{-1}R$. These are unique under $U(1)=1$.
+
+Now take $K=\Q(t)$, $t^2=2$, $O=\Z[t]$ and $P=(t)$. Identify $a+bt$ with $(a,b)$. The map $(a,b)\mapsto(a,2b)$ has norm ratios $1$ and $\abs{2}_P<1$ on $1$ and $t$. Thus the general existence assertion of \cite[Prop.~3.1]{Hydra5}, read with one scalar in (3.12)--(3.14), already fails for a singleton in the number-field case. We draw no separate conclusion about the function-field case.
+
+A change of basis transports the absolute values with the operator. The ratios persist. Allowing a new norm or assuming similarity in advance would change the question. Even extension to a single completion needs justification when a prime splits.
+
+\subhead{Two readings of the correspondence principle}
+Keep this $K,O,P$, with $O$ the full ring of integers. A binary Hydra $H:O\to O$ selects $B_j(y)=R_j y+c_j$ by $j=a\bmod 2$, since $O/P\simeq\F_2$. Take $R_j\in\mathrm{GL}_{\Q}(K)$ and $c_j\in K$. Require $B_0(0)=0$, $I-R_0$ invertible and, for $y\in O$, $B_j(y)\in O$ exactly when $y$ has label $j$. These are the centered, proper and integral conditions of \cite[Def.~5.4]{Hydra5}. For each norm test require bounded ratios and use
+\[
+ \norm{R}_L=\sup_{y\in K,\ 0<|y|_L\le1}|Ry|_L/|y|_L .
+\]
+We interpret the two hypotheses of \cite[Th.~6.1]{Hydra5} as follows.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item[(i)] For each $n>0$ some place $L$ satisfies $\norm{M_{d(n)}}_L<1$, where $d(n)$ is the canonical binary spelling with no high zeros.
+\item[(ii)] At one finite place dividing the selector ideal, here $P$, both $\norm{R_j}_P>1$.
+\end{enumerate}
+Let $W(L)$ mean that $L$ works for some $n$ in (i). For $x\in O$ and $\alpha\in\Q\cap\Z_2$ write $V(L)$ for $X_L(\alpha)=\iota_L(x)$ and $T$ for $H^k(x)=x$ for some $k>0$. For every such system, $x$ and $\alpha$, the specified-place and existential-place readings ask respectively for
+\[
+ \forall L\,\bigl(W(L)\land V(L)\Rightarrow T\bigr),
+ \qquad \bigl(\exists L\, [W(L)\land V(L)]\bigr)\Rightarrow T .
+\]
+They are equivalent since $T$ is independent of $L$. Lean refutes both. The source leaves the value unindexed. We leave open the intended interpretation and any requirement of agreement across completions.
+
+\newpage
+\pageheading{3}{An integral limit with no positive return}
+\tagline{Lean witness}In the quadratic coordinates of the preceding page, set
+\[
+ R(a,b)=(6b,3a/2+3b),\qquad B_j(y)=Ry+(0,33j/2).
+\]
+The determinants of $R$ and $I-R$ are $-9$ and $-11$. The zero branch fixes zero, and the second coordinate of $B_j(a,b)$ is integral precisely for the prescribed parity on $O$. At $P$ and at the inert prime $A=(3)$ we use
+\[
+ |a+bt|_P=\max\{|a|_2,|b|_2/\sqrt2\},\qquad
+ |a+bt|_A=\max\{|a|_3,|b|_3\}.
+\]
+At $P$ the two terms have distinct valuations when nonzero. At $A$ the form $a^2-2b^2$ is nonzero modulo $3$ on primitive pairs. Thus $\norm{R}_P=\sqrt2$ by the coordinate bound with equality at $1$, while $\norm{R^k}_A\le 3^{-k}$ since all entries lie in $3\Z_3$. One place contracts \emph{every} nonempty word.
+
+\subhead{The tail is outside the integer ring}
+Take $\alpha=-2$. Its residue at width $N\ge 1$ is $2^N-2$, giving the digits $01^\infty$ in the limit. The formal tail and its prefixed endpoint are
+\[
+ w=(-9,-3/2),\quad B_1(w)=w,\qquad x=B_0(w)=(-9,-18).
+\]
+At each width $N\ge1$, subtraction of the evaluations from $0$ and $w$ gives
+\[
+ B_0 B_1^{N-1}(0)=x-R^Nw,\qquad |R^Nw|_A\le 3^{-N}|w|_A .
+\]
+The residues at widths zero and one both spell the empty word and evaluate to zero. The full limit is $X_A(-2)=\iota_A(x)$. The argument $-2$ also lies in the narrower domain of the proof sketch on p.~20 of \cite{Hydra5}.
+
+The actual first label of $x$ is $1$ and $H(x)=(-108,-51)$. Either formula preserves $a\le-9$, $b\le-18$ and forces the next $a\le-108$. No positive iterate returns.
+
+The step after (6.64) needs a selected history. Here $w$ is outside the local integers at $P$ and $B_0(w)$ is inside. Exact selection tests only integral inputs. An upper norm above $1$ gives no lower expansion in every direction. Indeed $|Rt|_P=|t|_P$ and $R^{-1}(1)=(-1/3,1/6)$ is exterior.
+
+\subhead{Would a purely periodic code suffice? \enspace/\enspace Paper calculation}
+Change only the odd translation to $c=(26,43/2)$. Parity is still exact. The word $10$ takes $z=(-1,-1)$ through $(-6,-9/2)$ back to $z$. Both width classes for $(10)^\infty$ converge to $z$ at $A$ by contraction. The selected successor $(20,17)$ stays in the positive quadrant under further iteration.
+
+For seeds in $\Z_2^2$ the same word gives
+\[
+ B_{10}(a,b)=R^2(a,b)+c=(9a+18b+26,(9a+43)/2+18b).
+\]
+This is integral exactly on the odd coset. No seed follows the prescribed labels, since every selected output has even first coordinate. On odd seeds the actual steps are $1$ then $0$, giving $R^2(a,b)+Rc$. The first entries of $Rc$ and $c$ are $129$ and $26$. Thus half the seeds by normalized Haar measure give integral wrong endpoints, and every integral output here is wrong for its seed. Only $z$ closes the formal cycle, since $\det(I-R^2)=55$. That singleton has measure zero.
+
+\newpage
+\pageheading{4}{Two separate obligations for correspondence}
+\tagline{Paper arguments}The forward question is one of \emph{visibility}. Can an actual periodic point be obtained as a limit? In the converse direction one must recover \emph{admissibility}. Do the branch formulas in a representation respect the selector?
+
+\subhead{Seeing an arithmetic cycle}
+Suppose $B_v(x)=x$ along a selected cycle, with $k=|v|>0$. In a completion where the actions extend continuously, the error at width $dk+r$, $0\le r<k$, is
+\[
+ B_v^d B_{v|r}(0)-x=M_v^d\bigl(B_{v|r}(0)-x\bigr).
+\]
+Thus $\norm{M_v}<1$ suffices by submultiplicativity and the finite list of remainders. Retain the width. Appending high zeros preserves centered evaluations but may change the multiplier. If a block contains a one, rotate it to end in a one and use (i) at that phase. Recovering other phases this way needs continuous prefix actions there. The all-zero block escapes test (i).
+
+For example, in the same quadratic field use
+\[
+ B_0(a,b)=(a/2,-b),\qquad B_1(a,b)=(3(a-1)/2,3b).
+\]
+Selection is exact, $I-R_0$ is invertible and zero is fixed by $B_0$. Both upper norms at $P$ equal $2$. At $A$ they are $1$ and $1/3$, so every positive canonical spelling contracts. Yet $t$ and $-t$ form a zero-label cycle invisible to rational codes. All evaluations from zero are rational. Rationality of the finite values alone would leave a gap where $\Q$ is dense. Write any rational binary code as $uv^\infty$ with $|v|=k>0$ \cite[Prop.~2.3]{Hydra5}. On the rational axis undo the scalar prefix along complete blocks. If the evaluations converge, the resulting limit is fixed by the rational affine block of slope $3^s/2^k\ne1$ with $s$ ones. Its fixed point and the restored value are rational, excluding $\pm t$ by injectivity.
+
+\subhead{Recovering a selected history}
+Suppose $uv^\infty$ has limit $\iota_L(x)$ with $x\in O$, $|v|>0$. Assume $B_u^{-1}$ and $B_v$ extend continuously to this completion. Put $w=B_u^{-1}x\in K$. Undoing the prefix along whole blocks gives $B_v^d(0)\to\iota_L(w)$ after embedding. Shifting $d$ by one and using injectivity now gives $B_v(w)=w$.
+
+A sufficient arithmetic test uses the full rational-prime component $K\otimes\Q_2$. Put $D=O\otimes\Z_2$, $J=P\otimes\Z_2$ and lift label $j$ by $b_j=j$. Correct inputs give $R_jJ\subseteq D$ by subtraction. Thus
+\[
+ B_j^{-1}D=b_j+J\iff R_jJ=D,\qquad
+ \log_2[D:R_jJ]=v_2(\det R_j)+1 .
+\]
+Indeed the full preimage is $b_j+R_j^{-1}D$, and $J$ has index two. Equality for both branches recovers every label backwards through prefix and block. Determinism keeps the prefix on the cycle. Starting at $x$, forward invariance of $O$ then gives $H^{|v|}(x)=x$. Unique labels force repetition from the start, since the prefix just continues the cycle.
+
+For the shortened Collatz map the scalar formulas keep every exterior $2$-adic input exterior \cite[Prop.~14, Lemmas 6--7]{PartI}. Siegel's earlier multidimensional framework also has more restrictive branches \cite[Def.~5.4]{Thesis}. In our verified witness the index is two. There is one extra predecessor class modulo $J$. The index alone cannot tell us whether a given history reaches it.
+
+\newpage
+\pageheading{5}{Independent dynamics and arithmetic constraints}
+\subhead{A polynomial benchmark \enspace/\enspace Lean}
+In $\F_2[X]$ select by the constant term. The two formulas on $\F_2(X)$ give
+\[
+ H(f)=\begin{cases}
+ f/X & f(0)=0,\\[2pt]
+ ((X+1)f+1)/X & f(0)=1 .
+ \end{cases}
+\]
+The numerator is divisible by $X$ exactly on the indicated class. Every nonzero polynomial reaches $1$, allowing time zero. Both $0$ and $1$ are fixed. This is a known convergence result for the shortened map of Snapp and Tracy \cite[\S2.1, Th.~2.1]{ST}, with the necessary exclusion of zero from their printed quantifier.
+
+Our proof uses direct descent. Outside $\{0,1\}$ order the pairs
+\[
+ \bigl(\deg f,\operatorname{ord}_X(f+1)\bigr)
+\]
+lexicographically. An even nonzero input loses one degree. For an odd input different from $1$, put $g=(f+1)/X\ne0$. Then
+\[
+ H(f)=f+g,\qquad H(f)+1=(X+1)g .
+\]
+Since $\deg g=\deg f-1$, the degree stays fixed while the second coordinate falls by one. Nonvanishing persists. Well-foundedness now gives the hit. A multiple of any positive period can be taken past the hit, so only $0,1$ are periodic.
+
+Membership in a set $U$ with $H^{-1}U=U$ is constant along orbits, so the two irreducible nonempty such sets are $\{0\}$ and its complement. Indeed any such set containing a nonzero point contains $1$ and hence all nonzero points. Neither class splits into two disjoint nonempty invariant classes. This classification gives an independent check for a future argument via the numen.
+
+\subhead{What can one prescribe about digits?}
+Weitzer \cite[Question 14, p.~92]{Weitz} asks for a suitably structured $p$-adic system in which every rational $p$-adic integer has eventually zero digits. Here the digits are successive residues of the orbit. Agreement of the first $k$ digits must be equivalent to congruence modulo $p^k$. Weitzer already explains how to prescribe tails on countable sets. One suggested extra constraint is closure on the integers, which we read as $T(\Z)\subseteq\Z$ for the induced transition after residue removal and division by $p$.
+
+For prime $p$, one proposal seeks an isometry $h$ preserving residues modulo $p$ and fixing zero. It would send $\Q\cap\Z_p$ onto the nonnegative integers and $\Z$ onto a subset closed under the digit shift $S$. The candidate transition is $h^{-1}Sh$.
+
+A complementary proposal would use a second prime to obstruct universal termination when all effective transitions come from finitely many nonconstant polynomials over $\Q$. The idea is to track a denominator that no branch can remove. Both proposals await proof review and a search for precedents. Arbitrary polynomial coefficients remain a separate question.
+
+\subhead{Questions for discussion}
+Which completion should witness a numen value, and what control on predecessors is intended in the correspondence principle? More broadly, can admissibility be recognized on the states that actually occur? These questions connect the study of Siegel's formalism with the independent problem of realizing symbolic data by arithmetic maps.
+
+\newpage
+\pageheading{6}{References and formal proofs}
+\begingroup
+\renewcommand{\refname}{}
+\makeatletter
+\renewcommand{\section}{\@ifstar\@gobble\@gobble}
+\makeatother
+\begin{thebibliography}{9}
+\setlength{\itemsep}{10pt}
+\bibitem{Hydra5} Maxwell C. Siegel.
+\emph{The Hydra Map and Numen Formalisms for Collatz-Type Problems}.
+\href{https://arxiv.org/pdf/2601.17030v5}{arXiv:2601.17030v5}, 29 November 2026.
+See pp.~6--7, 9--13, (6.21) and pp.~19--20, especially (6.55)--(6.64).
+
+\bibitem{BL} Daniel J. Bernstein and Jeffrey C. Lagarias.
+\href{https://websites.umich.edu/~lagarias/doc/bernstein.pdf}{\emph{The $3x+1$ conjugacy map}}.
+Canadian Journal of Mathematics \textbf{48} (1996), 1154--1169.
+See (1.3)--(1.6) for the direction and normalization of the conjugacy.
+
+\bibitem{PartI} Maxwell C. Siegel.
+\emph{The Collatz Conjecture \& Non-Archimedean Spectral Theory, Part I. Arithmetic Dynamical Systems and Non-Archimedean Value Distribution Theory}.
+\href{https://arxiv.org/pdf/2007.15936v4}{arXiv:2007.15936v4}, 28 October 2026.
+See Definition 17, Proposition 14, Lemmas 6--7 and Corollary 2, pp.~33--39.
+
+\bibitem{Thesis} Maxwell Charles Siegel.
+\emph{$(p,q)$-Adic Analysis and the Collatz Conjecture}.
+PhD dissertation, University of Southern California (2022).
+\href{https://arxiv.org/pdf/2412.02902v1}{arXiv:2412.02902v1}.
+See pp.~309--311, 328--333 for branch restrictions and wrong values.
+
+\bibitem{ST} Bart Snapp and Matt Tracy.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL11/Snapp/snapp.pdf}{\emph{The Collatz Problem and Analogues}}.
+Journal of Integer Sequences \textbf{11} (2008), Article 08.4.7, pp.~2--3.
+
+\bibitem{Weitz} Mario Weitzer.
+\emph{An introduction to $p$-adic systems: A new kind of number systems inspired by the Collatz $3n+1$ conjecture}.
+\href{https://arxiv.org/pdf/1911.09624v2}{arXiv:1911.09624v2}, 9 March 2021.
+See (2.23)--(2.31), pp.~7--9, Theorem 3.12 and Question 14.
+\end{thebibliography}
+\endgroup
+
+\subhead{Proof index}
+\href{https://github.com/CicadaSisterhood/crossprime}{CicadaSisterhood/crossprime},
+revision \texttt{348d356e539c557e246639773f494ca1fcc60416}, Lean and Mathlib 4.29.0. The following files are under \texttt{Crossprime/}.
+
+\textbf{Factorization.} \texttt{Factorization.lean} proves \texttt{factors\_iff\_similar}.
+\texttt{Refutation.lean} gives the number-field counterexample.
+
+\textbf{Converse.} In \texttt{Converse/Conclusion.lean} see \texttt{concrete} for the witness and \texttt{not\_specified} and \texttt{not\_existential} for the two implications. The limit and orbit arguments appear in \texttt{Converse/Limit.lean} and \texttt{Exploration/Orbit.lean}.
+
+\textbf{Polynomial dynamics.} \texttt{FunctionField.lean} contains \texttt{converges}, \texttt{periodic} and \texttt{classes}.
+
+\subhead{Scope of verification}
+Crossprime uses AI assistance in mathematical investigation, writing and Lean formalization. A human--AI reading session produced the polynomial example and descent strategy within the project. The kernel checks the stated formal results. Source interpretation and the arguments marked as paper calculations require mathematical review. We make no claim of priority or of a resolution of the classical Collatz problem.
+\end{document}

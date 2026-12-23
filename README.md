@@ -12,7 +12,7 @@ A starting point is Maxwell C. Siegel’s [*The Hydra Map and Numen Formalisms f
 
 See [the precise quantifiers and source comparison](docs/research/claim-provenance.md#milestone-i) and [the formal conclusions](Crossprime/Converse/Conclusion.lean). The author's intended interpretation remains open. The proofs establish neither agreement across completions nor a refutation of every reading. The separate forward and pure-period controls are [paper arguments](docs/research/claim-provenance.md#controls).
 
-**Research gate open.** Verification and source corrections continue. New mathematical work and selection of a next tranche await researcher review, a separately commissioned communiqué and seminars, then backlog evaluation and authorization. See the [handoff](agent_work_product/consolidation-and-literature-review-results.md).
+**Research freeze active · 22 December 2026.** The bounded Phase I [claim audit](agent_work_product/phase-i-claim-audit-and-communique-results.md) and [draft communiqué](docs/research/communique/crossprime-communique.pdf) are ready for researcher review and targeted discussion. Acceptance and circulation remain pending. Work outside this commission stays frozen. The [18 December baseline](agent_work_product/consolidation-and-literature-review-results.md) and [later decision sequence](docs/research/roadmap.md#gate-and-later-decisions) remain distinct.
 
 ## Convergence over a function field
 
