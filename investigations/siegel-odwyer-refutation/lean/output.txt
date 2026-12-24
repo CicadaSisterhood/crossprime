@@ -1,0 +1,108 @@
+Lean (version 4.29.0, x86_64-unknown-linux-gnu, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)
+Mathlib 8a178386ffc0f5fef0b77738bb5449d50efeea95
+Checking Runs.lean
+Checking Binary.lean
+Checking Gaussian.lean
+Checking Audit.lean
+Runs.selection (j z : ℤ) (hj : 0 ≤ j ∧ j < 3) : 3 ∣ z + Runs.shift j ↔ z % 3 = j
+'Runs.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Runs.parameters :
+  1 / 3 ≠ 0 ∧
+    1 - 1 / 3 ≠ 0 ∧
+      (1 / 3) ^ 3 < 1 ∧
+        (3 - 1) ^ 2 * ((1 / 3) ^ 3) ^ 1 < 1 ∧
+          padicValRat 3 (1 / 3) = -1 ∧ ∀ (q : ℚ), padicNorm 3 (1 / 3 * q) = 3 * padicNorm 3 q
+'Runs.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Runs.selected (n : ℕ) : 3 * ↑(Runs.step n) = ↑n + Runs.shift (↑n % 3)
+'Runs.selected' depends on axioms: [propext, Quot.sound]
+Runs.changes (n t : ℕ) (hn : 0 < n) : ∃ k ≥ t, Runs.step^[k] n % 3 ≠ Runs.step^[k + 1] n % 3
+'Runs.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Runs.gap (k : ℕ) (hk : 2 ≤ k) : |Runs.prob k - Runs.geom 3 1| = 1 / 3
+'Runs.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Runs.event_bound {ι : Type} (a b : ι → ℝ) (E : ι → Prop) [DecidablePred E] (ha : Summable a) (hb : Summable b) :
+  |(∑' (i : ι), if E i then a i else 0) - ∑' (i : ι), if E i then b i else 0| ≤ ∑' (i : ι), |a i - b i|
+'Runs.event_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Runs.MarginalComparison : Prop :=
+∃ C r, 0 ≤ r ∧ r < 1 ∧ ∀ᶠ (_n : ℕ) in Filter.atTop, ∃ k ≥ 2, |Runs.prob k - Runs.geom 3 1| ≤ C * r ^ _n
+Runs.not_comparison : ¬Runs.MarginalComparison
+'Runs.not_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary.zero_mass : Binary.runLaw 0 = 1 / 2 ∧ Binary.taoLaw 0 = 0
+'Binary.zero_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary.not_remark61 : Binary.runLaw ≠ Binary.taoLaw
+'Binary.not_remark61' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary.endpoint : (3 * 3 + 1) / 2 = 5 ∧ (3 * 5 + 1) / 2 = 8 ∧ 3 % 2 = 1 ∧ 5 % 2 = 1 ∧ 8 % 2 = 0
+'Binary.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary.missing_preimage (k : ℤ) : ¬∃ n, 3 * n + 1 = 2 * (3 * k)
+'Binary.missing_preimage' depends on axioms: [propext, Quot.sound]
+Binary.sum_gap {ι : Type} (A : Finset ι) (u : ℝ) (s : ι → ℕ) (ok : ι → Bool) (w : ι → ℝ) (hw : ∀ i ∈ A, 0 ≤ w i)
+  (hs : ∀ i ∈ A, 3 + u ≤ ↑(s i)) : (∑ i ∈ A, w i) / 2 ≤ ∑ i ∈ A, w i - ∑ i ∈ A, Binary.factor u (s i) (ok i) * w i
+'Binary.sum_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary.block_growth :
+  Filter.Tendsto (fun b => (↑(Nat.choose 15 7) ^ 2 * (3 / 4) ^ 16 / 4 ^ 8) ^ b) Filter.atTop Filter.atTop
+'Binary.block_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary.not_vanishing {Ω : Type} [MeasurableSpace Ω] (μ : ℝ → MeasureTheory.Measure Ω) (E : ℝ → Set Ω) (δ : ℝ)
+  (hd : 0 < δ) (h : ∀ᶠ (x : ℝ) in Filter.atTop, δ ≤ (μ x).real (E x)) :
+  ¬∃ C c, 0 < c ∧ ∀ᶠ (x : ℝ) in Filter.atTop, (μ x).real (E x) ≤ C * x ^ (-c)
+'Binary.not_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.selector (z w : GaussianTrap.Point) :
+  GaussianTrap.label z = GaussianTrap.label w ↔ ∃ a b, z - w = (3 * a - 3 * b, 3 * a + 3 * b)
+'GaussianTrap.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.representatives (j : GaussianTrap.Point) (h : 0 ≤ j.1 ∧ j.1 < 6 ∧ 0 ≤ j.2 ∧ j.2 < 3) :
+  GaussianTrap.label (GaussianTrap.rep j) = j
+'GaussianTrap.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.exactSelection (j z : GaussianTrap.Point) (hj : 0 ≤ j.1 ∧ j.1 < 6 ∧ 0 ≤ j.2 ∧ j.2 < 3) :
+  6 ∣ (GaussianTrap.num (GaussianTrap.expanding j) (z - GaussianTrap.rep j)).1 ∧
+      6 ∣ (GaussianTrap.num (GaussianTrap.expanding j) (z - GaussianTrap.rep j)).2 ↔
+    GaussianTrap.label z = j
+'GaussianTrap.exactSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.selected (z : GaussianTrap.Point) :
+  (6 * (GaussianTrap.H z).1, 6 * (GaussianTrap.H z).2) =
+    GaussianTrap.num (GaussianTrap.expanding (GaussianTrap.label z)) (z - GaussianTrap.rep (GaussianTrap.label z))
+'GaussianTrap.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.matrices (e : Bool) (x y : ℚ) :
+  (GaussianTrap.lin e x y = (0, 0) ↔ x = 0 ∧ y = 0) ∧ (GaussianTrap.lin true x y = (x, y) ↔ x = 0 ∧ y = 0)
+'GaussianTrap.matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.similarity (e : Bool) (x y : ℚ) :
+  max (padicNorm 3 (3 * ((GaussianTrap.lin e x y).1 - (GaussianTrap.lin e x y).2)))
+        (padicNorm 3 (3 * (GaussianTrap.lin e x y).2)) =
+      max (padicNorm 3 (x - y)) (padicNorm 3 y) ∧
+    max (padicNorm 3 ((GaussianTrap.lin e x y).1 - (GaussianTrap.lin e x y).2))
+        (padicNorm 3 (GaussianTrap.lin e x y).2) =
+      3 * max (padicNorm 3 (x - y)) (padicNorm 3 y)
+'GaussianTrap.similarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.archimedean (x y : ℝ) :
+  (7 * x + 9 * y) ^ 2 + (7 * x - 7 * y) ^ 2 ≤ 36 * 4 * (x ^ 2 + y ^ 2) ∧
+    (x + y) ^ 2 + (x - y) ^ 2 = 36 * (1 / 18) * (x ^ 2 + y ^ 2)
+'GaussianTrap.archimedean' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.dimension : (4 * (1 / 18)) ^ 9 < 1 ∧ 17 ^ 2 * (4 * (1 / 18)) ^ 9 < 1
+'GaussianTrap.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.escape (z : GaussianTrap.Point) (hz : GaussianTrap.trap z) (hs : 900 ≤ GaussianTrap.sq z) (n : ℕ) :
+  GaussianTrap.trap (GaussianTrap.H^[n] z) ∧ GaussianTrap.sq z + ↑n ≤ GaussianTrap.sq (GaussianTrap.H^[n] z)
+'GaussianTrap.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.growth (M : ℝ) (z : GaussianTrap.Point) : M + 30 < GaussianTrap.radius z → M < GaussianTrap.test z
+'GaussianTrap.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.ratio (R : ℝ) (D S : Finset GaussianTrap.Point)
+  (hd : ∀ (z : GaussianTrap.Point), z ∈ D ↔ 0 < GaussianTrap.sq z ∧ ↑(GaussianTrap.sq z) ≤ R) (hs : S ⊆ D)
+  (hp : ∀ z ∈ S, GaussianTrap.succeeds z) : (∑ z ∈ S, GaussianTrap.wt z) / ∑ z ∈ D, GaussianTrap.wt z ≤ 4 / 5
+'GaussianTrap.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GaussianTrap.succeeds : GaussianTrap.Point → Prop :=
+fun z => ∃ n, GaussianTrap.radius (GaussianTrap.H^[n] z) < GaussianTrap.test z
+def GaussianTrap.logRatio : Set GaussianTrap.Point → ℕ → ℝ :=
+fun S n => (∑ z ∈ GaussianTrap.disk n with z ∈ S, GaussianTrap.wt z) / ∑ z ∈ GaussianTrap.disk n, GaussianTrap.wt z
+GaussianTrap.no_density_one :
+  ¬∃ S, Filter.Tendsto (GaussianTrap.logRatio S) Filter.atTop (nhds 1) ∧ ∀ z ∈ S, GaussianTrap.succeeds z
+'GaussianTrap.no_density_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.inert (x y : ZMod 3) : x ^ 2 + y ^ 2 = 0 ↔ x = 0 ∧ y = 0
+'GaussianTrap.inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.linear_num (e : Bool) (u : GaussianTrap.Point) :
+  GaussianTrap.lin e ↑u.1 ↑u.2 = (↑(GaussianTrap.num e u).1 / 6, ↑(GaussianTrap.num e u).2 / 6)
+'GaussianTrap.linear_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.mu : padicValRat 3 (1 / 3) = -1
+'GaussianTrap.mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.census :
+  GaussianTrap.labels.card = 18 ∧
+    {j ∈ GaussianTrap.labels | GaussianTrap.expanding j = true}.card = 9 ∧
+      {j ∈ GaussianTrap.labels | ¬GaussianTrap.expanding j = true}.card = 9
+'GaussianTrap.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianTrap.is_label (j : GaussianTrap.Point) : j ∈ GaussianTrap.labels ↔ 0 ≤ j.1 ∧ j.1 < 6 ∧ 0 ≤ j.2 ∧ j.2 < 3
+'GaussianTrap.is_label' depends on axioms: [propext, Classical.choice, Quot.sound]

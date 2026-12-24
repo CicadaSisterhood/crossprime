@@ -1,0 +1,893 @@
+{
+  "key": "S = Siegel–O'Dwyer v1, T = Tao v7, O = OBSTRUCTION.md, R = REPAIR_AND_STRUCTURE.md",
+  "meaning": "Proof uses, including failed inferences. See DEPENDENCY_AUDIT.md.",
+  "nodes": [
+    {
+      "id": "Tgap",
+      "status": "inherited",
+      "uses": [],
+      "source": "T pp. 4–6,14,18–20",
+      "evidence": "Lemmas 2.1, 4.1 and Prop. 1.9 for odd-class input and genuine valuation gaps."
+    },
+    {
+      "id": "Tdecay",
+      "status": "inherited",
+      "uses": [],
+      "source": "T pp. 12,33–56",
+      "evidence": "Prop. 1.17, including the corrected §7 chain in the crosswalk. Only the classical law."
+    },
+    {
+      "id": "Tmix",
+      "status": "inherited",
+      "uses": [
+        "Tdecay"
+      ],
+      "source": "T pp. 11,28–33",
+      "evidence": "Prop. 1.14 uses prefix separation and independent tail, not pointwise inversion alone. R §4 gives an independent reduction for its scalar setting."
+    },
+    {
+      "id": "Tpass",
+      "status": "inherited",
+      "uses": [
+        "Tgap",
+        "Tmix"
+      ],
+      "source": "T pp. 8–9,20–28",
+      "evidence": "Prop. 1.11 via Prop. 5.2, exact (5.18), Lemma 5.3 with the uniform summation fix at the end of the crosswalk, and (5.20). Only the original positive odd inputs."
+    },
+    {
+      "id": "Tmain",
+      "status": "inherited",
+      "uses": [
+        "Tpass"
+      ],
+      "source": "T pp. 3–4,16–18",
+      "evidence": "Thms. 3.1, 1.6, 1.3. No general Hydra conclusion inherited."
+    },
+    {
+      "id": "domain",
+      "status": "invalid or refuted",
+      "uses": [],
+      "source": "S pp. 7–8,13",
+      "evidence": "Literal Defs. 16 and 19 incompatible. Def. 38 at zero undefined. See crosswalk."
+    },
+    {
+      "id": "setup",
+      "status": "verified independently",
+      "uses": [],
+      "source": "S pp. 3–4,7–8",
+      "evidence": "Nonvacuous selected-coset, punctured-ball reading, MH4 at Remark 6's P. O §§1,5 instantiate it."
+    },
+    {
+      "id": "affine",
+      "status": "verified independently",
+      "uses": [
+        "setup"
+      ],
+      "source": "S pp. 9,14,25–26",
+      "evidence": "Def. 23, Prop. 24, (3.1)–(3.2), Def. 58 and (4.16) with actual reversal. Distribute linear maps over sums in composition order."
+    },
+    {
+      "id": "seed",
+      "status": "verified independently",
+      "uses": [
+        "affine"
+      ],
+      "source": "S p. 10",
+      "evidence": "Props. 29–32. Base expansion up to high zeros, recursion by division with remainder. Value at 0 solves the fixed point equation. Zero seed descends through padding if centered."
+    },
+    {
+      "id": "infinite",
+      "status": "open or unchecked",
+      "uses": [
+        "seed"
+      ],
+      "source": "S pp. 11–12",
+      "evidence": "Lemma 35 as a whole and Rems. 36–37 are unnecessary for the finite proof. Specific issues below."
+    },
+    {
+      "id": "law",
+      "status": "verified independently",
+      "uses": [],
+      "source": "S pp. 13,19",
+      "evidence": "Defs. 39–40,48 and (3.18) as a synthetic law. O §1 derives the product."
+    },
+    {
+      "id": "runs",
+      "status": "invalid or refuted",
+      "uses": [
+        "setup"
+      ],
+      "source": "S pp. 16–20",
+      "evidence": "Defs. 42,45,51 as total descriptions. Chronology clashes with (2.22), and the zero fixed point of shortened Collatz has no completed first run. Use Ex. 44 on paths with changes."
+    },
+    {
+      "id": "chernoff",
+      "status": "invalid or refuted",
+      "uses": [],
+      "source": "S pp. 13–14",
+      "evidence": "Lemma 41 substitutes a one-sided coordinate sum for T Lemma 2.2's norm tail. Counterexample below. Positive scalar geometric sums still qualify for T."
+    },
+    {
+      "id": "scalarShift",
+      "status": "verified independently",
+      "uses": [
+        "setup"
+      ],
+      "source": "S pp. 33–35",
+      "evidence": "(6.3) adds valuations along actual words. R §1 derives the exact shift for a prime selector."
+    },
+    {
+      "id": "commute",
+      "status": "invalid or refuted",
+      "uses": [
+        "scalarShift",
+        "affine"
+      ],
+      "source": "S pp. 34–35",
+      "evidence": "(6.5),(6.9) move field scalars across rational-linear maps and use chronological prefixes instead of suffixes. Neither follows."
+    },
+    {
+      "id": "lift",
+      "status": "invalid or refuted",
+      "uses": [
+        "scalarShift"
+      ],
+      "source": "S pp. 35,39",
+      "evidence": "Single-place congruence implies full composite selector control. O §5 disproves it. Even for prime selectors (6.31) omits the terminal alternatives."
+    },
+    {
+      "id": "tailProof",
+      "status": "invalid or refuted",
+      "uses": [
+        "commute",
+        "lift"
+      ],
+      "source": "S pp. 35–36",
+      "evidence": "(6.13)–(6.15) do not count all paths. O §1."
+    },
+    {
+      "id": "tail",
+      "status": "unsupported or affected",
+      "uses": [
+        "tailProof"
+      ],
+      "source": "S p. 33",
+      "evidence": "Prop. 68 (6.1) in full generality. For word bijections, total length dominates each coordinate and the corrected coupling proves a tail at depth above the mean plus slack."
+    },
+    {
+      "id": "comparisonProof",
+      "status": "invalid or refuted",
+      "uses": [
+        "tail",
+        "law",
+        "chernoff",
+        "lift"
+      ],
+      "source": "S pp. 36–40",
+      "evidence": "(6.16)–(6.32) and final short sum. Multiplicity loss and missing absolute values, see O §1."
+    },
+    {
+      "id": "comparison",
+      "status": "invalid or refuted",
+      "uses": [
+        "comparisonProof"
+      ],
+      "source": "S pp. 19–20",
+      "evidence": "Lemma 50 even reading (3.19) as a hypothesis. Runs.not_comparison. As an existence assertion for arbitrary N, a point mass already defeats (3.19)."
+    },
+    {
+      "id": "srv",
+      "status": "invalid or refuted",
+      "uses": [
+        "law",
+        "affine"
+      ],
+      "source": "S p. 26",
+      "evidence": "Def. 60 using finite (4.15) is meaningful. Equality in Rem. 61 fails after projection, Binary.not_remark61."
+    },
+    {
+      "id": "clocks",
+      "status": "invalid or refuted",
+      "uses": [
+        "runs"
+      ],
+      "source": "S p. 20",
+      "evidence": "Def. 53 (3.26) fails to locate the hit. O §4."
+    },
+    {
+      "id": "shell",
+      "status": "verified independently",
+      "uses": [
+        "setup"
+      ],
+      "source": "S pp. 23–25",
+      "evidence": "Lemma 57. Counting plus partial summation gives both asymptotics, assuming fixed exponents and log ratio tending to infinity."
+    },
+    {
+      "id": "window",
+      "status": "verified independently",
+      "uses": [
+        "setup"
+      ],
+      "source": "S pp. 22,26–27",
+      "evidence": "Defs. 56,62, Assumption 1 and Prop. 64 as interval inclusion under (4.22). Compare log coefficients, floors cost O(1). No hitting probability asserted."
+    },
+    {
+      "id": "multiplier",
+      "status": "verified independently",
+      "uses": [
+        "affine",
+        "window"
+      ],
+      "source": "S pp. 28–29",
+      "evidence": "(4.26) on (4.19) follows directly from (4.27) and symmetric count deviations times log norms."
+    },
+    {
+      "id": "offsets",
+      "status": "invalid or refuted",
+      "uses": [
+        "affine",
+        "window"
+      ],
+      "source": "S pp. 28–31",
+      "evidence": "Prop. 65 (4.23)–(4.25) as printed. Order, products, missing translation size and division by a possibly nonpositive quantity. Replacement below."
+    },
+    {
+      "id": "orthogonality",
+      "status": "verified independently",
+      "uses": [],
+      "source": "S pp. 41–43",
+      "evidence": "Abstract finite dual, normalized inversion (7.9)–(7.13) and character sum (7.21). Sum over characters by translation."
+    },
+    {
+      "id": "sampleProof",
+      "status": "invalid or refuted",
+      "uses": [
+        "orthogonality",
+        "shell"
+      ],
+      "source": "S pp. 42–44",
+      "evidence": "(7.14),(7.18),(7.20),(7.24)–(7.30) mishandle normalization, coincidences and rates. See below."
+    },
+    {
+      "id": "sample",
+      "status": "verified independently",
+      "uses": [
+        "shell"
+      ],
+      "source": "S pp. 40–44",
+      "evidence": "Prop. 69 at a small rounded depth by R §1, independently of sampleProof."
+    },
+    {
+      "id": "counts",
+      "status": "invalid or refuted",
+      "uses": [
+        "comparison",
+        "sample",
+        "chernoff"
+      ],
+      "source": "S pp. 44–47",
+      "evidence": "(7.31)–(7.38), (7.49)–(7.50), (7.57)–(7.58). Insufficient depth specification, wrong centers and event implications."
+    },
+    {
+      "id": "timeProof",
+      "status": "invalid or refuted",
+      "uses": [
+        "counts",
+        "tail",
+        "multiplier",
+        "offsets"
+      ],
+      "source": "S pp. 45–46",
+      "evidence": "(7.39)–(7.53). Conditions (7.43)–(7.44) unjustified. Bounding total length by an exponential cannot absorb it at the very same exponent."
+    },
+    {
+      "id": "time",
+      "status": "invalid or refuted",
+      "uses": [
+        "timeProof"
+      ],
+      "source": "S p. 21",
+      "evidence": "(3.28) fails on escaping Gaussian inputs even with actual completed runs, O §5."
+    },
+    {
+      "id": "trimmed",
+      "status": "verified independently",
+      "uses": [
+        "shell",
+        "window"
+      ],
+      "source": "S pp. 49–50",
+      "evidence": "Claim 72 (7.77) for some c by partial summation. Width lost O(log^0.8 x) out of order log x. The asserted c=1 in the proof generally fails."
+    },
+    {
+      "id": "localize",
+      "status": "invalid or refuted",
+      "uses": [
+        "counts",
+        "offsets",
+        "multiplier",
+        "trimmed"
+      ],
+      "source": "S pp. 47–51",
+      "evidence": "(7.59)–(7.83). (7.64) one-sided cannot give (7.65) both ways. (7.76) reverses the sufficient-event direction."
+    },
+    {
+      "id": "split",
+      "status": "unsupported or affected",
+      "uses": [
+        "clocks",
+        "localize"
+      ],
+      "source": "S pp. 51–52",
+      "evidence": "Claim 73 and (7.91)–(7.98) need consistent clocks and exclusion of earlier hits. Error intervals of the same order do not imply the exact ordering on p. 51."
+    },
+    {
+      "id": "endpoint",
+      "status": "invalid or refuted",
+      "uses": [
+        "affine",
+        "runs"
+      ],
+      "source": "S p. 52",
+      "evidence": "Deterministic inference after (7.99) loses final change. Binary.endpoint."
+    },
+    {
+      "id": "approx",
+      "status": "unsupported or affected",
+      "uses": [
+        "split",
+        "endpoint"
+      ],
+      "source": "S p. 47",
+      "evidence": "Lemma 70 (7.55) is unproved. The local event failure alone does not quantify the aggregate error."
+    },
+    {
+      "id": "haar",
+      "status": "verified independently",
+      "uses": [
+        "affine"
+      ],
+      "source": "S p. 53",
+      "evidence": "Example 74 (7.104) as projected infinite Haar law, O §2. Separate from srv."
+    },
+    {
+      "id": "inverse",
+      "status": "verified independently",
+      "uses": [
+        "affine",
+        "shell"
+      ],
+      "source": "S pp. 54–55",
+      "evidence": "(7.110) and exact inverse weight with sign as in O §2. No congruence discarded."
+    },
+    {
+      "id": "ballProof",
+      "status": "invalid or refuted",
+      "uses": [
+        "inverse",
+        "multiplier",
+        "offsets",
+        "approx"
+      ],
+      "source": "S pp. 54–57",
+      "evidence": "(7.113)–(7.124) discard support and use an upper bound for an equality. Binary.missing_preimage."
+    },
+    {
+      "id": "ball",
+      "status": "invalid or refuted",
+      "uses": [
+        "ballProof"
+      ],
+      "source": "S pp. 54–55",
+      "evidence": "Prop. 75 (7.111) false for the intended clock by O §3. Under the printed clock the displayed derivation still fails."
+    },
+    {
+      "id": "test",
+      "status": "verified independently",
+      "uses": [
+        "law"
+      ],
+      "source": "S pp. 57–58",
+      "evidence": "Def. 76, Prop. 77 at positive depth, finite offset and consistently defined cutoff. (7.127)–(7.128) are expectation identities by nonnegative summation."
+    },
+    {
+      "id": "reweight",
+      "status": "invalid or refuted",
+      "uses": [
+        "test",
+        "law",
+        "window"
+      ],
+      "source": "S pp. 58–60",
+      "evidence": "Prop. 78 (7.129) false for the intended clock. Binary.sum_gap and O §3. (7.138) gives no aggregate bound on either reading."
+    },
+    {
+      "id": "smallTest",
+      "status": "verified independently",
+      "uses": [
+        "shell",
+        "window"
+      ],
+      "source": "S p. 60",
+      "evidence": "Prop. 79 under MH3 and strict (4.22) for the artificial weight only."
+    },
+    {
+      "id": "remove",
+      "status": "verified independently",
+      "uses": [
+        "smallTest",
+        "test"
+      ],
+      "source": "S pp. 60–61",
+      "evidence": "Prop. 80 by the uniform artificial test bound alone. No need for (7.144)."
+    },
+    {
+      "id": "masses",
+      "status": "invalid or refuted",
+      "uses": [
+        "ball",
+        "reweight",
+        "remove"
+      ],
+      "source": "S pp. 61–62",
+      "evidence": "(7.148)–(7.150) contradict positive mass on the genuine clock, O §3. Printed location need not be in the ball."
+    },
+    {
+      "id": "location",
+      "status": "invalid or refuted",
+      "uses": [
+        "masses",
+        "clocks"
+      ],
+      "source": "S p. 21",
+      "evidence": "(3.29) fails for the printed clock by O §4. No general proof for the intended one."
+    },
+    {
+      "id": "telescope",
+      "status": "invalid or refuted",
+      "uses": [
+        "time",
+        "location"
+      ],
+      "source": "S pp. 31–33",
+      "evidence": "Thm. 67 proof (5.7)–(5.16) has incompatible events and an invalid summation. A separate conditional result is R §2."
+    },
+    {
+      "id": "mainRoute",
+      "status": "unsupported or affected",
+      "uses": [
+        "telescope"
+      ],
+      "source": "S pp. 3–4,31–33",
+      "evidence": "Proposed deduction of Thm. 5 via Lemma 54 cannot be used."
+    },
+    {
+      "id": "main",
+      "status": "invalid or refuted",
+      "uses": [
+        "setup"
+      ],
+      "source": "S pp. 3–4",
+      "evidence": "Thm. 5 with Remark 6 and selected-coset reading, independently refuted by O §5, GaussianTrap.no_density_one and coordinate dictionary."
+    },
+    {
+      "id": "prime",
+      "status": "open or unchecked",
+      "uses": [
+        "setup"
+      ],
+      "source": "narrowed question",
+      "evidence": "Thm. 5 restricted to prime selectors unresolved here."
+    },
+    {
+      "id": "corrected",
+      "status": "verified independently",
+      "uses": [
+        "scalarShift",
+        "sample"
+      ],
+      "source": "R §1",
+      "evidence": "Corrected geometric comparison with word bijections and adequate depth."
+    },
+    {
+      "id": "descent",
+      "status": "verified independently",
+      "uses": [
+        "sample"
+      ],
+      "source": "R §1",
+      "evidence": "Word bijections plus MH1 give a fixed power descent in logarithmic density."
+    },
+    {
+      "id": "transfer",
+      "status": "conditional",
+      "uses": [],
+      "source": "R §2",
+      "evidence": "Same-clock nonhit and location bounds imply a uniform orbit tail and almost-boundedness."
+    },
+    {
+      "id": "F",
+      "status": "open or unchecked",
+      "uses": [],
+      "source": "R §4",
+      "evidence": "Uniform high-frequency decay for general scalar pair laws unproved here."
+    },
+    {
+      "id": "smooth",
+      "status": "conditional",
+      "uses": [
+        "F"
+      ],
+      "source": "R §4",
+      "evidence": "F implies all-power M via prefix separation and Plancherel, under R §3 parameters."
+    },
+    {
+      "id": "scalar",
+      "status": "conditional",
+      "uses": [
+        "smooth",
+        "transfer"
+      ],
+      "source": "R §3",
+      "evidence": "M alone suffices for the signed scalar conclusion. F is one sufficient route."
+    },
+    {
+      "id": "oddShift",
+      "status": "verified independently",
+      "uses": [
+        "Tmix",
+        "transfer"
+      ],
+      "source": "R §3",
+      "evidence": "Odd b, p=2, q=3 by direct projection of T7's law and the conditional proof. Paper result relative to Tmix."
+    }
+  ],
+  "edges": [
+    {
+      "from": "Tdecay",
+      "to": "Tmix"
+    },
+    {
+      "from": "Tgap",
+      "to": "Tpass"
+    },
+    {
+      "from": "Tmix",
+      "to": "Tpass"
+    },
+    {
+      "from": "Tpass",
+      "to": "Tmain"
+    },
+    {
+      "from": "setup",
+      "to": "affine"
+    },
+    {
+      "from": "affine",
+      "to": "seed"
+    },
+    {
+      "from": "seed",
+      "to": "infinite"
+    },
+    {
+      "from": "setup",
+      "to": "runs"
+    },
+    {
+      "from": "setup",
+      "to": "scalarShift"
+    },
+    {
+      "from": "scalarShift",
+      "to": "commute"
+    },
+    {
+      "from": "affine",
+      "to": "commute"
+    },
+    {
+      "from": "scalarShift",
+      "to": "lift"
+    },
+    {
+      "from": "commute",
+      "to": "tailProof"
+    },
+    {
+      "from": "lift",
+      "to": "tailProof"
+    },
+    {
+      "from": "tailProof",
+      "to": "tail"
+    },
+    {
+      "from": "tail",
+      "to": "comparisonProof"
+    },
+    {
+      "from": "law",
+      "to": "comparisonProof"
+    },
+    {
+      "from": "chernoff",
+      "to": "comparisonProof"
+    },
+    {
+      "from": "lift",
+      "to": "comparisonProof"
+    },
+    {
+      "from": "comparisonProof",
+      "to": "comparison"
+    },
+    {
+      "from": "law",
+      "to": "srv"
+    },
+    {
+      "from": "affine",
+      "to": "srv"
+    },
+    {
+      "from": "runs",
+      "to": "clocks"
+    },
+    {
+      "from": "setup",
+      "to": "shell"
+    },
+    {
+      "from": "setup",
+      "to": "window"
+    },
+    {
+      "from": "affine",
+      "to": "multiplier"
+    },
+    {
+      "from": "window",
+      "to": "multiplier"
+    },
+    {
+      "from": "affine",
+      "to": "offsets"
+    },
+    {
+      "from": "window",
+      "to": "offsets"
+    },
+    {
+      "from": "orthogonality",
+      "to": "sampleProof"
+    },
+    {
+      "from": "shell",
+      "to": "sampleProof"
+    },
+    {
+      "from": "shell",
+      "to": "sample"
+    },
+    {
+      "from": "comparison",
+      "to": "counts"
+    },
+    {
+      "from": "sample",
+      "to": "counts"
+    },
+    {
+      "from": "chernoff",
+      "to": "counts"
+    },
+    {
+      "from": "counts",
+      "to": "timeProof"
+    },
+    {
+      "from": "tail",
+      "to": "timeProof"
+    },
+    {
+      "from": "multiplier",
+      "to": "timeProof"
+    },
+    {
+      "from": "offsets",
+      "to": "timeProof"
+    },
+    {
+      "from": "timeProof",
+      "to": "time"
+    },
+    {
+      "from": "shell",
+      "to": "trimmed"
+    },
+    {
+      "from": "window",
+      "to": "trimmed"
+    },
+    {
+      "from": "counts",
+      "to": "localize"
+    },
+    {
+      "from": "offsets",
+      "to": "localize"
+    },
+    {
+      "from": "multiplier",
+      "to": "localize"
+    },
+    {
+      "from": "trimmed",
+      "to": "localize"
+    },
+    {
+      "from": "clocks",
+      "to": "split"
+    },
+    {
+      "from": "localize",
+      "to": "split"
+    },
+    {
+      "from": "affine",
+      "to": "endpoint"
+    },
+    {
+      "from": "runs",
+      "to": "endpoint"
+    },
+    {
+      "from": "split",
+      "to": "approx"
+    },
+    {
+      "from": "endpoint",
+      "to": "approx"
+    },
+    {
+      "from": "affine",
+      "to": "haar"
+    },
+    {
+      "from": "affine",
+      "to": "inverse"
+    },
+    {
+      "from": "shell",
+      "to": "inverse"
+    },
+    {
+      "from": "inverse",
+      "to": "ballProof"
+    },
+    {
+      "from": "multiplier",
+      "to": "ballProof"
+    },
+    {
+      "from": "offsets",
+      "to": "ballProof"
+    },
+    {
+      "from": "approx",
+      "to": "ballProof"
+    },
+    {
+      "from": "ballProof",
+      "to": "ball"
+    },
+    {
+      "from": "law",
+      "to": "test"
+    },
+    {
+      "from": "test",
+      "to": "reweight"
+    },
+    {
+      "from": "law",
+      "to": "reweight"
+    },
+    {
+      "from": "window",
+      "to": "reweight"
+    },
+    {
+      "from": "shell",
+      "to": "smallTest"
+    },
+    {
+      "from": "window",
+      "to": "smallTest"
+    },
+    {
+      "from": "smallTest",
+      "to": "remove"
+    },
+    {
+      "from": "test",
+      "to": "remove"
+    },
+    {
+      "from": "ball",
+      "to": "masses"
+    },
+    {
+      "from": "reweight",
+      "to": "masses"
+    },
+    {
+      "from": "remove",
+      "to": "masses"
+    },
+    {
+      "from": "masses",
+      "to": "location"
+    },
+    {
+      "from": "clocks",
+      "to": "location"
+    },
+    {
+      "from": "time",
+      "to": "telescope"
+    },
+    {
+      "from": "location",
+      "to": "telescope"
+    },
+    {
+      "from": "telescope",
+      "to": "mainRoute"
+    },
+    {
+      "from": "setup",
+      "to": "main"
+    },
+    {
+      "from": "setup",
+      "to": "prime"
+    },
+    {
+      "from": "scalarShift",
+      "to": "corrected"
+    },
+    {
+      "from": "sample",
+      "to": "corrected"
+    },
+    {
+      "from": "sample",
+      "to": "descent"
+    },
+    {
+      "from": "F",
+      "to": "smooth"
+    },
+    {
+      "from": "smooth",
+      "to": "scalar"
+    },
+    {
+      "from": "transfer",
+      "to": "scalar"
+    },
+    {
+      "from": "Tmix",
+      "to": "oddShift"
+    },
+    {
+      "from": "transfer",
+      "to": "oddShift"
+    }
+  ]
+}

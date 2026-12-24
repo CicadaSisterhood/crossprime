@@ -1,0 +1,12 @@
+Gaussian two-label frequencies (multiplicity: number of pairs) [(0, 81), (1, 162), (2, 81)]
+disk 30 even weight fraction (rounded) 0.455205
+disk 60 even weight fraction (rounded) 0.461577
+disk 120 even weight fraction (rounded) 0.466626
+ternary 2 6 9 2/3
+ternary 3 18 27 2/3
+ternary 5 162 243 2/3
+ternary 8 4374 6561 2/3
+binary run cylinder 2 hits 556
+binary run cylinder 4 hits 62
+binary run cylinder 6 hits 7
+block growth base 1782531355401225/281474976710656
