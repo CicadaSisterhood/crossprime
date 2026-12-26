@@ -351,6 +351,18 @@ Do not overwrite unrelated work or discard existing changes.
 
 Do not commit, push, publish, or contact external parties unless authorized.
 
+### 7.5 Agent orchestration and token discipline
+- The lead agent acts as the research orchestrator and retains responsibility for mathematical strategy, synthesis, integration, and final verification.
+- Delegate substantial independent computations and narrowly scoped verification tasks to compute_worker. Delegate independent proof audits and source-fidelity checks to proof_reviewer.
+- Delegation must serve the currently authorized commission. Existing research gates and scope restrictions apply equally to every subordinate agent.
+- Give each subagent the minimum relevant context, explicit deliverables, file ownership, resource limits, and stopping conditions. Prefer fresh contexts for independent reviews.
+- Avoid redundant investigations and repeated failed approaches. After two unsuccessful attempts at a given approach, report the obstruction to the lead agent.
+- Assign disjoint writable files or directories to concurrent workers. Investigation-specific code and evidence belong within the authorized investigation directory.
+- Only the lead agent may delegate, integrate experimental results into the main Lean library, amend research planning documents, or promote claims in the provenance ledger.
+- Subagents should return concise findings, evidence locations, unresolved obligations, and verification outcomes. Preserve material computational evidence in durable artifacts.
+- The lead agent must evaluate and reconcile subordinate findings before reporting an established result. Agreement between agents does not constitute mathematical verification.
+- Use the least expensive model and reasoning effort appropriate to each subtask. Escalate selectively when genuine mathematical difficulty warrants it.
+
 ## 8. Research deliverables
 
 Substantive research tasks should produce a durable report appropriate to their scope.
