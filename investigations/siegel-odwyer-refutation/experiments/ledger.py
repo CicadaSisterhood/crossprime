@@ -17,8 +17,8 @@ for line in (root / "DEPENDENCY_AUDIT.md").read_text().splitlines():
     nodes.append(dict(id=name, status=status[kind], uses=deps, source=loc, evidence=evidence))
     seen.add(name)
 edges = [{"from": dep, "to": node["id"]} for node in nodes for dep in node["uses"]]
-assert {"main","comparison","reweight","Tmix","scalar","oddShift"} <= seen
-doc = dict(key="S = Siegel–O'Dwyer v1, T = Tao v7, O = OBSTRUCTION.md, R = REPAIR_AND_STRUCTURE.md",
+assert {"main","comparison","reweight","Tmix","scalar","oddShift","strip","signed","two"} <= seen
+doc = dict(key="S = Siegel–O'Dwyer v1, T = Tao v7, O = OBSTRUCTION.md, R = REPAIR_AND_STRUCTURE.md, GGM = Gonçalves–Greenfeld–Madrid v2, N = Nashida r5",
            meaning="Proof uses, including failed inferences. See DEPENDENCY_AUDIT.md.",
            nodes=nodes, edges=edges)
 path = root / "dependencies.json"

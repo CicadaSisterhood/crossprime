@@ -1,0 +1,25 @@
+PASS p=2 q=3 b=[3]: binary, positive offset; includes zero numerator at z=-1
+  ranges: starts [-30,30], final states [-15,15]; lengths 1..3;
+          inverse test uses all labels and depths 1..3; p-nonmultiples only
+  checked actual prefixes=87, admissible word/final pairs=54/624,
+  zero-terminated actual prefixes=3
+  pair phase at levels 2..4: 78 new characters, maximum full-q loss=1
+PASS p=3 q=4 b=[-1, 1]: signed offsets; q composite
+  ranges: starts [-30,30], final states [-15,15]; lengths 1..3;
+          inverse test uses all labels and depths 1..3; p-nonmultiples only
+  checked actual prefixes=120, admissible word/final pairs=138/5160,
+  zero-terminated actual prefixes=0
+  pair phase at levels 2..4: 252 new characters, maximum full-q loss=1
+PASS p=4 q=3 b=[-3, -6, -9]: composite p; all selector congruences exact
+  ranges: starts [-30,30], final states [-15,15]; lengths 1..3;
+          inverse test uses all labels and depths 1..3; p-nonmultiples only
+  checked actual prefixes=111, admissible word/final pairs=936/19656,
+  zero-terminated actual prefixes=27
+PASS p=5 q=6 b=[-96, 3, 2, 6]: neither half-line satisfies the positivity hypothesis
+  ranges: starts [-30,30], final states [-15,15]; lengths 1..3;
+          inverse test uses all labels and depths 1..3; p-nonmultiples only
+  checked actual prefixes=136, admissible word/final pairs=369/45216,
+  zero-terminated actual prefixes=8
+  pair phase at levels 2..4: 1290 new characters, maximum full-q loss=7
+PASS composite q=6 at n=9, xi=729: exact loss 7
+PASS explicit signed zero numerator: p=2 q=3 b=[3], z=-1 -> absorbing 0

@@ -3,6 +3,12 @@ Mathlib 8a178386ffc0f5fef0b77738bb5449d50efeea95
 Checking Runs.lean
 Checking Binary.lean
 Checking Gaussian.lean
+Checking GaussianField.lean
+Checking GaussianMap.lean
+Checking GaussianArch.lean
+Checking GaussianLocal.lean
+Checking GaussianRefutation.lean
+Checking GaussianTwo.lean
 Checking Audit.lean
 Runs.selection (j z : ℤ) (hj : 0 ≤ j ∧ j < 3) : 3 ∣ z + Runs.shift j ↔ z % 3 = j
 'Runs.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -106,3 +112,102 @@ GaussianTrap.census :
 'GaussianTrap.census' depends on axioms: [propext, Classical.choice, Quot.sound]
 GaussianTrap.is_label (j : GaussianTrap.Point) : j ∈ GaussianTrap.labels ↔ 0 ≤ j.1 ∧ j.1 < 6 ∧ 0 ≤ j.2 ∧ j.2 < 3
 'GaussianTrap.is_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure GaussianField.Valid (L : Ideal O) (e : J ≃ O ⧸ L) (s : System) : Prop
+number of parameters: 3
+fields:
+  GaussianField.Valid.assembled : ∀ (x : O), ↑(s.act x) = s.B (e.symm ((Ideal.Quotient.mk L) x)) ↑x
+  GaussianField.Valid.integral : ∀ (x : O) (j : J), IsIntegral ℤ (s.B j ↑x) ↔ (Ideal.Quotient.mk L) x = e j
+  GaussianField.Valid.proper : Function.Bijective fun x => x - (s.r (e.symm 0)) x
+constructor:
+  GaussianField.Valid.mk {L : Ideal O} {e : J ≃ O ⧸ L} {s : System}
+    (assembled : ∀ (x : O), ↑(s.act x) = s.B (e.symm ((Ideal.Quotient.mk L) x)) ↑x)
+    (integral : ∀ (x : O) (j : J), IsIntegral ℤ (s.B j ↑x) ↔ (Ideal.Quotient.mk L) x = e j)
+    (proper : Function.Bijective fun x => x - (s.r (e.symm 0)) x) : Valid L e s
+def GaussianField.LocalConditions : Ideal O → System → Prop :=
+fun L s =>
+  ∃ v b,
+    ∃ (hb : 1 < b),
+      v.asIdeal ∣ L ∧
+        have N := v.adicAbv hb;
+        ∀ (j : J),
+          (BddAbove (ratios N (s.r j)) ∧ 1 < op N (s.r j)) ∧
+            ∃ μ u,
+              μ ≠ 0 ∧
+                WithZero.exp 1 ≤ (IsDedekindDomain.HeightOneSpectrum.valuation K v) μ ∧
+                  (∀ (z : K), N (u z) = N z) ∧ ∀ (z : K), (s.r j) z = μ * u z
+structure GaussianField.Hypotheses (L : Ideal O) (e : J ≃ O ⧸ L) (s : System) : Prop
+number of parameters: 3
+fields:
+  GaussianField.Hypotheses.nonzero : L ≠ ⊥
+  GaussianField.Hypotheses.properIdeal : L ≠ ⊤
+  GaussianField.Hypotheses.index_ge : 2 ≤ Nat.card (O ⧸ L)
+  GaussianField.Hypotheses.hydra : Valid L e s
+  GaussianField.Hypotheses.finite : ∀ (j : J), BddAbove (ratios R (s.r j))
+  GaussianField.Hypotheses.mh1 : rho s < 1
+  GaussianField.Hypotheses.mh2_mh4 : LocalConditions L s
+  GaussianField.Hypotheses.mh3 : (↑(Nat.card (O ⧸ L)) - 1) ^ 2 * rho s ^ Module.finrank ℚ K < 1
+constructor:
+  GaussianField.Hypotheses.mk {L : Ideal O} {e : J ≃ O ⧸ L} {s : System} (nonzero : L ≠ ⊥) (properIdeal : L ≠ ⊤)
+    (index_ge : 2 ≤ Nat.card (O ⧸ L)) (hydra : Valid L e s) (finite : ∀ (j : J), BddAbove (ratios R (s.r j)))
+    (mh1 : rho s < 1) (mh2_mh4 : LocalConditions L s)
+    (mh3 : (↑(Nat.card (O ⧸ L)) - 1) ^ 2 * rho s ^ Module.finrank ℚ K < 1) : Hypotheses L e s
+def GaussianField.Grows : (O → ℝ) → Prop :=
+fun f => ∀ (M : ℝ), ∃ B, ∀ (z : O), B < R ↑z → M < f z
+def GaussianField.proportion : Set O → ℝ → ℝ :=
+fun S x => (∑ z ∈ ball x with z ∈ S, weight z) / ∑ z ∈ ball x, weight z
+def GaussianField.AlmostBounded : System → Prop :=
+fun s =>
+  ∀ (f : O → ℝ),
+    Grows f → ∃ S, Filter.Tendsto (proportion S) Filter.atTop (nhds 1) ∧ ∀ z ∈ S, ∃ n, R ↑(s.act^[n] z) < f z
+def GaussianField.Theorem5Gaussian : Prop :=
+∀ (L : Ideal O) (e : J ≃ O ⧸ L) (s : System), Hypotheses L e s → AlmostBounded s
+GaussianField.degree : Module.finrank ℚ K = 2
+'GaussianField.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.gaussianEquiv : GaussianInt ≃+* O
+'GaussianField.gaussianEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.integral_pair (a b : ℚ) : IsIntegral ℤ (pair a b) ↔ (∃ m, ↑m = a) ∧ ∃ n, ↑n = b
+'GaussianField.integral_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.index : Nat.card (O ⧸ Λ) = 18
+'GaussianField.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.factors : Λ = P * Q
+'GaussianField.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.P_prime : P.IsPrime
+'GaussianField.P_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.valid : Valid Λ classes witness
+'GaussianField.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.minkowski (x : K) : IsGreatest (Set.range fun σ => ‖σ x‖) (R x)
+'GaussianField.minkowski' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.contraction : rho witness < 1 ∧ (↑(Nat.card (O ⧸ Λ)) - 1) ^ 2 * rho witness ^ Module.finrank ℚ K < 1
+'GaussianField.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.val_scalar : (IsDedekindDomain.HeightOneSpectrum.valuation K primeThree) (1 / 3) = WithZero.exp 1
+'GaussianField.val_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.A_three : A 3 = 1 / 3
+'GaussianField.A_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.local_op (e : Bool) : BddAbove (ratios A (GaussianField.slope e)) ∧ op A (GaussianField.slope e) = 3
+'GaussianField.local_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.local_factor (e : Bool) :
+  (∀ (z : K), A ((unitPart e) z) = A z) ∧ ∀ (z : K), (GaussianField.slope e) z = 1 / 3 * (unitPart e) z
+'GaussianField.local_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.hypotheses : Hypotheses Λ classes witness
+'GaussianField.hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.ball_spec (x : ℝ) (z : O) : z ∈ ball x ↔ 0 < R ↑z ∧ R ↑z ≤ x
+'GaussianField.ball_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.uniform_obstruction (S : Set O) (hit : ∀ z ∈ S, ∃ n, R ↑(witness.act^[n] z) < threshold z) (x : ℝ)
+  (hx : 0 ≤ x) : proportion S x ≤ 4 / 5
+'GaussianField.uniform_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.failure : ¬AlmostBounded witness
+'GaussianField.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.refutation : ¬Theorem5Gaussian
+'GaussianField.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.Q_prime : Q.IsPrime
+'GaussianField.Q_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.above_two : 2 ∈ Q ∧ Q ∣ Λ
+'GaussianField.above_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.image_zero (z : GaussianTrap.Point) : (∃ w ∈ Λ, witness.act w = pt z) ↔ 8 ∣ z.1 - z.2 ∧ 7 ∣ z.2
+'GaussianField.image_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.misses_one : ¬∃ w ∈ Λ, (Ideal.Quotient.mk Q) (witness.act w) = 1
+'GaussianField.misses_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussianField.two_test (b : NNReal) (hb : 1 < b) :
+  have N := primeTwo.adicAbv hb;
+  N ((GaussianField.slope true) ↑(pt (3, 3))) ≤ N ↑(pt (3, 3))
+'GaussianField.two_test' depends on axioms: [propext, Classical.choice, Quot.sound]

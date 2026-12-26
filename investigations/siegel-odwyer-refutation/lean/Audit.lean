@@ -1,4 +1,4 @@
-import Gaussian
+import GaussianTwo
 import Runs
 import Binary
 
@@ -69,3 +69,58 @@ import Binary
 #print axioms GaussianTrap.census
 #check GaussianTrap.is_label
 #print axioms GaussianTrap.is_label
+
+open GaussianField
+#print GaussianField.Valid
+#print GaussianField.LocalConditions
+#print GaussianField.Hypotheses
+#print GaussianField.Grows
+#print GaussianField.proportion
+#print GaussianField.AlmostBounded
+#print GaussianField.Theorem5Gaussian
+#check GaussianField.degree
+#print axioms GaussianField.degree
+#check GaussianField.gaussianEquiv
+#print axioms GaussianField.gaussianEquiv
+#check GaussianField.integral_pair
+#print axioms GaussianField.integral_pair
+#check GaussianField.index
+#print axioms GaussianField.index
+#check GaussianField.factors
+#print axioms GaussianField.factors
+#check GaussianField.P_prime
+#print axioms GaussianField.P_prime
+#check GaussianField.valid
+#print axioms GaussianField.valid
+#check GaussianField.minkowski
+#print axioms GaussianField.minkowski
+#check GaussianField.contraction
+#print axioms GaussianField.contraction
+#check GaussianField.val_scalar
+#print axioms GaussianField.val_scalar
+#check GaussianField.A_three
+#print axioms GaussianField.A_three
+#check GaussianField.local_op
+#print axioms GaussianField.local_op
+#check GaussianField.local_factor
+#print axioms GaussianField.local_factor
+#check GaussianField.hypotheses
+#print axioms GaussianField.hypotheses
+#check GaussianField.ball_spec
+#print axioms GaussianField.ball_spec
+#check GaussianField.uniform_obstruction
+#print axioms GaussianField.uniform_obstruction
+#check GaussianField.failure
+#print axioms GaussianField.failure
+#check GaussianField.refutation
+#print axioms GaussianField.refutation
+#check GaussianField.Q_prime
+#print axioms GaussianField.Q_prime
+#check GaussianField.above_two
+#print axioms GaussianField.above_two
+#check GaussianField.image_zero
+#print axioms GaussianField.image_zero
+#check GaussianField.misses_one
+#print axioms GaussianField.misses_one
+#check GaussianField.two_test
+#print axioms GaussianField.two_test

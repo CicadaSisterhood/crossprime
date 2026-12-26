@@ -38,3 +38,7 @@ with inverses taken in the displayed quotients. This follows by conditioning. On
 ## Suggested additions after review
 
 Use the next available IDs according to the repository's own review process. Link a P/K entry for the explicit Gaussian coordinates and a separate P entry for the interpretation of MH4, an event-law entry for O §§1–2, and a conditional analysis entry for R §§3–4. Link the latter to [Tao](../../references/annotated-bibliography.md#tao), keeping [Arch](../../references/annotated-bibliography.md#arch) as a source statement. Add the historical T1 only as a version comparison. Priorities and stopping criteria are in [FRONTIER](FRONTIER.md). No note, baseline, bibliography, queue or communiqué has been edited.
+
+## 26 December continuation
+
+The suggested link for the Gaussian specialization can now point directly to [`GaussianField.refutation`](lean/GaussianRefutation.lean) (K). The mapping of source conventions remains a paper judgment. [`image_zero`, `misses_one` and `two_test`](lean/GaussianTwo.lean) verify the A05/G02 diagnosis at the other factor. The scalar argument in [the new audit](SCALAR_AUDIT.md) uses the F02–05 distinction between the full dual and the new characters and retains nonunit frequencies. Its analytic inputs come from external work. Propose separate references for the GGM positive theorem and the N r5 bundle, with the signed transfer recorded as a paper deduction relative to two external estimates. No inference about an arbitrary number-field offset tower follows.

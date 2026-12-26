@@ -10,7 +10,7 @@ test "$rev" = 8a178386ffc0f5fef0b77738bb5449d50efeea95
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build:$(printf '%s:' "$env_root"/.lake/packages/*/.lake/build/lib/lean)"
-for m in Runs Binary Gaussian Audit; do
+for m in Runs Binary Gaussian GaussianField GaussianMap GaussianArch GaussianLocal GaussianRefutation GaussianTwo Audit; do
   echo "Checking $m.lean"
   lean -DwarningAsError=true -o "$build/$m.olean" "$m.lean"
 done

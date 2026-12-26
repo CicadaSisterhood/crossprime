@@ -60,15 +60,22 @@ Read with [the crosswalk](PROOF_CROSSWALK.md), [proofs O](OBSTRUCTION.md) and [r
 | location | I | masses clocks | S p. 21 | (3.29) fails for the printed clock by O §4. No general proof for the intended one. |
 | telescope | I | time location | S pp. 31–33 | Thm. 67 proof (5.7)–(5.16) has incompatible events and an invalid summation. A separate conditional result is R §2. |
 | mainRoute | U | telescope | S pp. 3–4,31–33 | Proposed deduction of Thm. 5 via Lemma 54 cannot be used. |
-| main | I | setup | S pp. 3–4 | Thm. 5 with Remark 6 and selected-coset reading, independently refuted by O §5, GaussianTrap.no_density_one and coordinate dictionary. |
+| main | I | setup | S pp. 3–4 | Thm. 5 with Remark 6 and selected-coset reading, independently refuted by O §5, GaussianField.refutation with the actual ring of integers, quotient, adic norm and real-radius density. |
+| two | V | setup | O §5, GaussianTwo.lean | GaussianField.image_zero, misses_one and two_test certify failure of pullback and of strict similarity expansion at the other factor. |
 | prime | O | setup | narrowed question | Thm. 5 restricted to prime selectors unresolved here. |
 | corrected | V | scalarShift sample | R §1 | Corrected geometric comparison with word bijections and adequate depth. |
 | descent | V | sample | R §1 | Word bijections plus MH1 give a fixed power descent in logarithmic density. |
 | transfer | C | - | R §2 | Same-clock nonhit and location bounds imply a uniform orbit tail and almost-boundedness. |
-| F | O | - | R §4 | Uniform high-frequency decay for general scalar pair laws unproved here. |
+| Gpositive | E | - | SCALAR_AUDIT §3 | GGM v2 Thm. 1.3 under the positive-input hypothesis. Check the reflected list independently for negative inputs. |
+| Gcount | I | - | GGM v2 p. 23, N App. B G18 | Counting the first h renewals does not restrict their columns to the first h. The displayed identity before (6.3) fails. |
+| strip | E | - | SCALAR_AUDIT §4 | Nashida r5 public bundle, Family.black_structure and Family.renewal_white in the common triangle type. External declarations inspected, no local rebuild. |
+| F | C | strip | SCALAR_AUDIT §4 | For p less than q, arbitrary signed shifts by fixed-label damping at a bounded loss of levels. Conditional here on the two external estimates. |
+| contracting | V | - | SCALAR_AUDIT §4 | For q less than p the deterministic affine bound suffices for every signed orbit. |
 | smooth | C | F | R §4 | F implies all-power M via prefix separation and Plancherel, under R §3 parameters. |
 | scalar | C | smooth transfer | R §3 | M alone suffices for the signed scalar conclusion. F is one sufficient route. |
 | oddShift | V | Tmix transfer | R §3 | Odd b, p=2, q=3 by direct projection of T7's law and the conditional proof. Paper result relative to Tmix. |
+| signed | C | F smooth scalar contracting | SCALAR_AUDIT §§2–5 | Signed logarithmic-density conclusion throughout the restricted class relative to strip. No natural-density extension claimed. |
+
 ## Checks behind the ledger
 
 * **Lemma 41.** In dimension one put mass proportional to $k^{-5}$ at $-k$, $k\ge1$. The upper tail on the nonnegative axis vanishes, adjacent atoms exclude any proper lattice coset and the mean exists. At $n=1$ (2.47) would bound this polynomial left tail by an exponential. T7 (2.3) uses the norm. In particular T7 does apply to the scalar geometric variables.

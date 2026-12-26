@@ -1,5 +1,5 @@
 {
-  "key": "S = Siegel–O'Dwyer v1, T = Tao v7, O = OBSTRUCTION.md, R = REPAIR_AND_STRUCTURE.md",
+  "key": "S = Siegel–O'Dwyer v1, T = Tao v7, O = OBSTRUCTION.md, R = REPAIR_AND_STRUCTURE.md, GGM = Gonçalves–Greenfeld–Madrid v2, N = Nashida r5",
   "meaning": "Proof uses, including failed inferences. See DEPENDENCY_AUDIT.md.",
   "nodes": [
     {
@@ -470,7 +470,16 @@
         "setup"
       ],
       "source": "S pp. 3–4",
-      "evidence": "Thm. 5 with Remark 6 and selected-coset reading, independently refuted by O §5, GaussianTrap.no_density_one and coordinate dictionary."
+      "evidence": "Thm. 5 with Remark 6 and selected-coset reading, independently refuted by O §5, GaussianField.refutation with the actual ring of integers, quotient, adic norm and real-radius density."
+    },
+    {
+      "id": "two",
+      "status": "verified independently",
+      "uses": [
+        "setup"
+      ],
+      "source": "O §5, GaussianTwo.lean",
+      "evidence": "GaussianField.image_zero, misses_one and two_test certify failure of pullback and of strict similarity expansion at the other factor."
     },
     {
       "id": "prime",
@@ -508,11 +517,41 @@
       "evidence": "Same-clock nonhit and location bounds imply a uniform orbit tail and almost-boundedness."
     },
     {
-      "id": "F",
-      "status": "open or unchecked",
+      "id": "Gpositive",
+      "status": "inherited",
       "uses": [],
-      "source": "R §4",
-      "evidence": "Uniform high-frequency decay for general scalar pair laws unproved here."
+      "source": "SCALAR_AUDIT §3",
+      "evidence": "GGM v2 Thm. 1.3 under the positive-input hypothesis. Check the reflected list independently for negative inputs."
+    },
+    {
+      "id": "Gcount",
+      "status": "invalid or refuted",
+      "uses": [],
+      "source": "GGM v2 p. 23, N App. B G18",
+      "evidence": "Counting the first h renewals does not restrict their columns to the first h. The displayed identity before (6.3) fails."
+    },
+    {
+      "id": "strip",
+      "status": "inherited",
+      "uses": [],
+      "source": "SCALAR_AUDIT §4",
+      "evidence": "Nashida r5 public bundle, Family.black_structure and Family.renewal_white in the common triangle type. External declarations inspected, no local rebuild."
+    },
+    {
+      "id": "F",
+      "status": "conditional",
+      "uses": [
+        "strip"
+      ],
+      "source": "SCALAR_AUDIT §4",
+      "evidence": "For p less than q, arbitrary signed shifts by fixed-label damping at a bounded loss of levels. Conditional here on the two external estimates."
+    },
+    {
+      "id": "contracting",
+      "status": "verified independently",
+      "uses": [],
+      "source": "SCALAR_AUDIT §4",
+      "evidence": "For q less than p the deterministic affine bound suffices for every signed orbit."
     },
     {
       "id": "smooth",
@@ -542,6 +581,18 @@
       ],
       "source": "R §3",
       "evidence": "Odd b, p=2, q=3 by direct projection of T7's law and the conditional proof. Paper result relative to Tmix."
+    },
+    {
+      "id": "signed",
+      "status": "conditional",
+      "uses": [
+        "F",
+        "smooth",
+        "scalar",
+        "contracting"
+      ],
+      "source": "SCALAR_AUDIT §§2–5",
+      "evidence": "Signed logarithmic-density conclusion throughout the restricted class relative to strip. No natural-density extension claimed."
     }
   ],
   "edges": [
@@ -855,6 +906,10 @@
     },
     {
       "from": "setup",
+      "to": "two"
+    },
+    {
+      "from": "setup",
       "to": "prime"
     },
     {
@@ -868,6 +923,10 @@
     {
       "from": "sample",
       "to": "descent"
+    },
+    {
+      "from": "strip",
+      "to": "F"
     },
     {
       "from": "F",
@@ -888,6 +947,22 @@
     {
       "from": "transfer",
       "to": "oddShift"
+    },
+    {
+      "from": "F",
+      "to": "signed"
+    },
+    {
+      "from": "smooth",
+      "to": "signed"
+    },
+    {
+      "from": "scalar",
+      "to": "signed"
+    },
+    {
+      "from": "contracting",
+      "to": "signed"
     }
   ]
 }
